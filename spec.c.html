@@ -53077,7 +53077,7 @@ THH:mm:ss.sss
       <dl class="header">
       </dl>
       <emu-alg>
-        1. 令 _writes_ 为 reads-bytes-from(_readEvent_) in _execution_。
+        1. 令 _writes_ 为 reads-bytes-from(_readEvent_) 在 _execution_ 中。
         1. 断言：_writes_ 是 WriteSharedMemory 或 ReadModifyWriteSharedMemory 事件的 List，其长度等于 _readEvent_.[[ElementSize]]。
         1. 返回 ComposeWriteEventBytes(_execution_, _readEvent_.[[ByteIndex]], _writes_)。
       </emu-alg>
@@ -53093,7 +53093,7 @@ THH:mm:ss.sss
       <h1>is-agent-order-before</h1>
       <p>对于候选执行 _execution_，其 <dfn>is-agent-order-before</dfn> Relation 是满足以下条件的 Memory 事件上的最小 Relation。</p>
       <ul>
-        <li>对于事件 _eventA_ 和 _eventB_，如果 _execution_.[[EventsRecords]] 中存在某个 Agent Events Record _eventsRecord_，使得 _eventsRecord_.[[EventList]] 同时包含 _eventA_ 和 _eventB_，并且按照 _eventsRecord_.[[EventList]] 的 List 顺序，_eventA_ 位于 _eventB_ 之前，则 _eventA_ is-agent-order-before _eventB_ in _execution_。</li>
+        <li>对于事件 _eventA_ 和 _eventB_，如果 _execution_.[[EventsRecords]] 中存在某个 Agent Events Record _eventsRecord_，使得 _eventsRecord_.[[EventList]] 同时包含 _eventA_ 和 _eventB_，并且按照 _eventsRecord_.[[EventList]] 的 List 顺序，_eventA_ 位于 _eventB_ 之前，则 _eventA_ is-agent-order-before _eventB_ 在 _execution_ 中。</li>
       </ul>
 
       <emu-note>
@@ -53106,7 +53106,7 @@ THH:mm:ss.sss
       <p>对于候选执行 _execution_，其 <em>reads-bytes-from</em> 函数是一个数学函数，它将 SharedDataBlockEventSet(_execution_) 中的 Memory 事件映射到 SharedDataBlockEventSet(_execution_) 中的事件 List，并满足以下条件。</p>
       <ul>
         <li>
-          <p>对于 SharedDataBlockEventSet(_execution_) 中的每个 ReadSharedMemory 或 ReadModifyWriteSharedMemory 事件 _readEvent_，reads-bytes-from(_readEvent_) in _execution_ 是长度为 _readEvent_.[[ElementSize]] 的 List，其元素是 WriteSharedMemory 或 ReadModifyWriteSharedMemory 事件 _writes_，并满足以下所有条件。</p>
+          <p>对于 SharedDataBlockEventSet(_execution_) 中的每个 ReadSharedMemory 或 ReadModifyWriteSharedMemory 事件 _readEvent_，reads-bytes-from(_readEvent_) 在 _execution_ 中是长度为 _readEvent_.[[ElementSize]] 的 List，其元素是 WriteSharedMemory 或 ReadModifyWriteSharedMemory 事件 _writes_，并满足以下所有条件。</p>
           <ul>
             <li>_writes_ 中索引为 _i_ 的每个事件 _writeEvent_，其内存范围都包含 _readEvent_.[[ByteIndex]] + _i_。</li>
             <li>_readEvent_ 不在 _writes_ 中。</li>
@@ -53120,7 +53120,7 @@ THH:mm:ss.sss
       <h1>reads-from</h1>
       <p>对于候选执行 _execution_，其 <dfn>reads-from</dfn> Relation 是满足以下条件的 Memory 事件上的最小 Relation。</p>
       <ul>
-        <li>对于事件 _readEvent_ 和 _writeEvent_，如果 SharedDataBlockEventSet(_execution_) 同时包含 _readEvent_ 和 _writeEvent_，并且 reads-bytes-from(_readEvent_) in _execution_ 包含 _writeEvent_，则 _readEvent_ reads-from _writeEvent_ in _execution_。</li>
+        <li>对于事件 _readEvent_ 和 _writeEvent_，如果 SharedDataBlockEventSet(_execution_) 同时包含 _readEvent_ 和 _writeEvent_，并且 reads-bytes-from(_readEvent_) 在 _execution_ 中包含 _writeEvent_，则 _readEvent_ reads-from _writeEvent_ 在 _execution_ 中。</li>
       </ul>
     </emu-clause>
 
@@ -53128,12 +53128,12 @@ THH:mm:ss.sss
       <h1>host-synchronizes-with</h1>
       <p>对于候选执行 _execution_，其 <dfn>host-synchronizes-with</dfn> Relation 是由宿主提供的宿主特定 Memory 事件上的严格偏序，并且至少满足以下条件。</p>
       <ul>
-        <li>如果 _eventA_ host-synchronizes-with _eventB_ in _execution_，则 HostEventSet(_execution_) 包含 _eventA_ 和 _eventB_。</li>
+        <li>如果 _eventA_ host-synchronizes-with _eventB_ 在 _execution_ 中，则 HostEventSet(_execution_) 包含 _eventA_ 和 _eventB_。</li>
         <li>_execution_ 中 host-synchronizes-with 和 is-agent-order-before 的并集中不存在环。</li>
       </ul>
 
       <emu-note>
-        <p>对于候选执行 _execution_ 中两个宿主特定事件 _eventA_ 和 _eventB_，_eventA_ host-synchronizes-with _eventB_ in _execution_ 蕴含 _eventA_ happens-before _eventB_ in _execution_。</p>
+        <p>对于候选执行 _execution_ 中两个宿主特定事件 _eventA_ 和 _eventB_，_eventA_ host-synchronizes-with _eventB_ 在 _execution_ 中蕴含 _eventA_ happens-before _eventB_ 在 _execution_ 中。</p>
       </emu-note>
       <emu-note>
         <p>此 Relation 允许宿主提供其他同步机制，例如 HTML worker 之间的 `postMessage`。</p>
@@ -53145,15 +53145,15 @@ THH:mm:ss.sss
       <p>对于候选执行 _execution_，其 <dfn>synchronizes-with</dfn> Relation 是满足以下条件的 Memory 事件上的最小 Relation。</p>
       <ul>
         <li>
-          对于事件 _readEvent_ 和 _writeEvent_，如果 _readEvent_ reads-from _writeEvent_ in _execution_、_readEvent_.[[Order]] 是 ~seq-cst~、_writeEvent_.[[Order]] 是 ~seq-cst~，并且 _readEvent_ 和 _writeEvent_ 具有相等的内存范围，则 _writeEvent_ synchronizes-with _readEvent_ in _execution_。
+          对于事件 _readEvent_ 和 _writeEvent_，如果 _readEvent_ reads-from _writeEvent_ 在 _execution_ 中、_readEvent_.[[Order]] 是 ~seq-cst~、_writeEvent_.[[Order]] 是 ~seq-cst~，并且 _readEvent_ 和 _writeEvent_ 具有相等的内存范围，则 _writeEvent_ synchronizes-with _readEvent_ 在 _execution_ 中。
         </li>
         <li>
           对于 _execution_.[[EventsRecords]] 的每个元素 _eventsRecord_，以下条件成立。
           <ul>
-            <li>对于事件 _eventA_ 和 _eventB_，如果 _eventsRecord_.[[AgentSynchronizesWith]] 包含 (_eventA_, _eventB_)，则 _eventA_ synchronizes-with _eventB_ in _execution_。</li>
+            <li>对于事件 _eventA_ 和 _eventB_，如果 _eventsRecord_.[[AgentSynchronizesWith]] 包含 (_eventA_, _eventB_)，则 _eventA_ synchronizes-with _eventB_ 在 _execution_ 中。</li>
           </ul>
         </li>
-        <li>对于事件 _eventA_ 和 _eventB_，如果 _eventA_ host-synchronizes-with _eventB_ in _execution_，则 _eventA_ synchronizes-with _eventB_ in _execution_。</li>
+        <li>对于事件 _eventA_ 和 _eventB_，如果 _eventA_ host-synchronizes-with _eventB_ 在 _execution_ 中，则 _eventA_ synchronizes-with _eventB_ 在 _execution_ 中。</li>
       </ul>
 
       <emu-note>
@@ -53179,12 +53179,12 @@ THH:mm:ss.sss
 
       <ul>
         <li>
-          <p>对于事件 _eventA_ 和 _eventB_，如果以下任一条件为真，则 _eventA_ happens-before _eventB_ in _execution_。</p>
+          <p>对于事件 _eventA_ 和 _eventB_，如果以下任一条件为真，则 _eventA_ happens-before _eventB_ 在 _execution_ 中。</p>
           <ul>
-            <li>_eventA_ is-agent-order-before _eventB_ in _execution_。</li>
-            <li>_eventA_ synchronizes-with _eventB_ in _execution_。</li>
+            <li>_eventA_ is-agent-order-before _eventB_ 在 _execution_ 中。</li>
+            <li>_eventA_ synchronizes-with _eventB_ 在 _execution_ 中。</li>
             <li>SharedDataBlockEventSet(_execution_) 同时包含 _eventA_ 和 _eventB_，_eventA_.[[Order]] 是 ~init~，并且 _eventA_ 和 _eventB_ 具有重叠的内存范围。</li>
-            <li>存在事件 _eventC_，使得 _eventA_ happens-before _eventC_ 且 _eventC_ happens-before _eventB_ in _execution_。</li>
+            <li>存在事件 _eventC_，使得 _eventA_ happens-before _eventC_ 且 _eventC_ happens-before _eventB_ 在 _execution_ 中。</li>
           </ul>
         </li>
       </ul>
@@ -53221,12 +53221,12 @@ THH:mm:ss.sss
       <p>如果以下算法返回 *true*，则候选执行 _execution_ 具有一致读取。</p>
       <emu-alg>
         1. 对 SharedDataBlockEventSet(_execution_) 的每个 ReadSharedMemory 或 ReadModifyWriteSharedMemory event _readEvent_，执行
-          1. 令 _writes_ 为 reads-bytes-from(_readEvent_) in _execution_。
+          1. 令 _writes_ 为 reads-bytes-from(_readEvent_) 在 _execution_ 中。
           1. 令 _byteLocation_ 为 _readEvent_.[[ByteIndex]]。
           1. 对 _writes_ 的每个元素 _writeEvent_，执行
-            1. 如果 _readEvent_ happens-before _writeEvent_ in _execution_，则
+            1. 如果 _readEvent_ happens-before _writeEvent_ 在 _execution_ 中，则
               1. 返回 *false*。
-            1. 如果存在 WriteSharedMemory 或 ReadModifyWriteSharedMemory event _value_，其内存范围包含 _byteLocation_，并且 _writeEvent_ happens-before _value_ in _execution_ 且 _value_ happens-before _readEvent_ in _execution_，则
+            1. 如果存在 WriteSharedMemory 或 ReadModifyWriteSharedMemory event _value_，其内存范围包含 _byteLocation_，并且 _writeEvent_ happens-before _value_ 在 _execution_ 中且 _value_ happens-before _readEvent_ 在 _execution_ 中，则
               1. 返回 *false*。
             1. 将 _byteLocation_ 设置为 _byteLocation_ + 1。
         1. 返回 *true*。
@@ -53240,8 +53240,8 @@ THH:mm:ss.sss
         1. 对 SharedDataBlockEventSet(_execution_) 的每个 ReadSharedMemory 或 ReadModifyWriteSharedMemory event _readEvent_，执行
           1. 如果 _readEvent_.[[NoTear]] 是 *true*，则
             1. 断言：_readEvent_.[[ByteIndex]] 除以 _readEvent_.[[ElementSize]] 的余数为 0。
-            1. 对满足 _readEvent_ reads-from _writeEvent_ in _execution_ 且 _writeEvent_.[[NoTear]] 是 *true* 的每个 Memory event _writeEvent_，执行
-              1. 如果 _readEvent_ 和 _writeEvent_ 具有相等的内存范围，并且存在 Memory event _value_，使得 _value_ 和 _writeEvent_ 具有相等的内存范围、_value_.[[NoTear]] 是 *true*、_writeEvent_ 与 _value_ 不是同一个 Shared Data Block event，并且 _readEvent_ reads-from _value_ in _execution_，则
+            1. 对满足 _readEvent_ reads-from _writeEvent_ 在 _execution_ 中且 _writeEvent_.[[NoTear]] 是 *true* 的每个 Memory event _writeEvent_，执行
+              1. 如果 _readEvent_ 和 _writeEvent_ 具有相等的内存范围，并且存在 Memory event _value_，使得 _value_ 和 _writeEvent_ 具有相等的内存范围、_value_.[[NoTear]] 是 *true*、_writeEvent_ 与 _value_ 不是同一个 Shared Data Block event，并且 _readEvent_ reads-from _value_ 在 _execution_ 中，则
                 1. 返回 *false*。
         1. 返回 *true*。
       </emu-alg>
@@ -53255,13 +53255,13 @@ THH:mm:ss.sss
       <h1>顺序一致的原子操作</h1>
       <p>对于候选执行 _execution_，<dfn>is-memory-order-before</dfn> 是 EventSet(_execution_) 中所有 Memory 事件的严格全序，并满足以下条件。</p>
       <ul>
-        <li>对于事件 _eventA_ 和 _eventB_，如果 _eventA_ happens-before _eventB_ in _execution_，则 _eventA_ is-memory-order-before _eventB_ in _execution_。</li>
+        <li>对于事件 _eventA_ 和 _eventB_，如果 _eventA_ happens-before _eventB_ 在 _execution_ 中，则 _eventA_ is-memory-order-before _eventB_ 在 _execution_ 中。</li>
         <li>
-          <p>对于满足 _readEvent_ reads-from _writeEvent_ in _execution_ 的事件 _readEvent_ 和 _writeEvent_，SharedDataBlockEventSet(_execution_) 中不存在 WriteSharedMemory 或 ReadModifyWriteSharedMemory event _value_，使得 _value_.[[Order]] 是 ~seq-cst~、_writeEvent_ is-memory-order-before _value_ in _execution_、_value_ is-memory-order-before _readEvent_ in _execution_，并且以下任一条件为真。</p>
+          <p>对于满足 _readEvent_ reads-from _writeEvent_ 在 _execution_ 中的事件 _readEvent_ 和 _writeEvent_，SharedDataBlockEventSet(_execution_) 中不存在 WriteSharedMemory 或 ReadModifyWriteSharedMemory event _value_，使得 _value_.[[Order]] 是 ~seq-cst~、_writeEvent_ is-memory-order-before _value_ 在 _execution_ 中、_value_ is-memory-order-before _readEvent_ 在 _execution_ 中，并且以下任一条件为真。</p>
           <ul>
-            <li>_writeEvent_ synchronizes-with _readEvent_ in _execution_，并且 _value_ 和 _readEvent_ 具有相等的内存范围。</li>
-            <li>_writeEvent_ happens-before _readEvent_ 且 _value_ happens-before _readEvent_ in _execution_，_writeEvent_.[[Order]] 是 ~seq-cst~，并且 _writeEvent_ 和 _value_ 具有相等的内存范围。</li>
-            <li>_writeEvent_ happens-before _readEvent_ 且 _writeEvent_ happens-before _value_ in _execution_，_readEvent_.[[Order]] 是 ~seq-cst~，并且 _value_ 和 _readEvent_ 具有相等的内存范围。</li>
+            <li>_writeEvent_ synchronizes-with _readEvent_ 在 _execution_ 中，并且 _value_ 和 _readEvent_ 具有相等的内存范围。</li>
+            <li>_writeEvent_ happens-before _readEvent_ 且 _value_ happens-before _readEvent_ 在 _execution_ 中，_writeEvent_.[[Order]] 是 ~seq-cst~，并且 _writeEvent_ 和 _value_ 具有相等的内存范围。</li>
+            <li>_writeEvent_ happens-before _readEvent_ 且 _writeEvent_ happens-before _value_ 在 _execution_ 中，_readEvent_.[[Order]] 是 ~seq-cst~，并且 _value_ 和 _readEvent_ 具有相等的内存范围。</li>
           </ul>
           <emu-note>
             <p>此条款进一步约束具有相等内存范围的 ~seq-cst~ 事件。</p>
@@ -53301,10 +53301,10 @@ THH:mm:ss.sss
     <p>对于执行 _execution_ 以及包含在 SharedDataBlockEventSet(_execution_) 中的事件 _eventA_ 和 _eventB_，如果以下算法返回 *true*，则 _eventA_ 和 _eventB_ 处于<em>竞争</em>中。</p>
     <emu-alg>
       1. 如果 _eventA_ 和 _eventB_ 不是同一个 Shared Data Block event，则
-        1. 如果并非 _eventA_ happens-before _eventB_ in _execution_ 和 _eventB_ happens-before _eventA_ in _execution_ 同时成立，则
+        1. 如果并非 _eventA_ happens-before _eventB_ 在 _execution_ 中和 _eventB_ happens-before _eventA_ 在 _execution_ 中同时成立，则
           1. 如果 _eventA_ 是 WriteSharedMemory 或 ReadModifyWriteSharedMemory event、_eventB_ 是 WriteSharedMemory 或 ReadModifyWriteSharedMemory event，并且 _eventA_ 和 _eventB_ 的内存范围并非不相交，则
             1. 返回 *true*。
-          1. 如果 _eventA_ reads-from _eventB_ in _execution_ 或 _eventB_ reads-from _eventA_ in _execution_，则
+          1. 如果 _eventA_ reads-from _eventB_ 在 _execution_ 中或 _eventB_ reads-from _eventA_ 在 _execution_ 中，则
             1. 返回 *true*。
       1. 返回 *false*。
     </emu-alg>
