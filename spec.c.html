@@ -13320,7 +13320,7 @@
       </h1>
       <dl class="header">
         <dt>description</dt>
-        <dd>它创建一个普通对象，如果读取构造函数的 *"prototype"* 属性所得的值是 Object，则从该属性获取对象的 [[Prototype]] 值，否则使用构造函数所属领域中由 _intrinsicDefaultProto_ 指定的内在对象。_internalSlotsList_ 包含必须作为该对象的一部分定义的其他内部槽的名称。</dd>
+        <dd>它创建一个普通对象，如果读取构造函数的 *"prototype"* 属性所得的值是 Object，则从该属性获取对象的 [[Prototype]] 值，否则使用构造函数的 Realm 中由 _intrinsicDefaultProto_ 指定的内在对象。_internalSlotsList_ 包含必须作为该对象的一部分定义的其他内部槽的名称。</dd>
       </dl>
       <emu-alg>
         1. 断言：_intrinsicDefaultProto_ 是本规范中某个内在对象的名称。对应对象必须是预期用作对象 [[Prototype]] 值的内在对象。
@@ -13340,13 +13340,13 @@
       </h1>
       <dl class="header">
         <dt>description</dt>
-        <dd>它确定使用特定构造函数构造的对象应使用的 [[Prototype]] 值。如果读取构造函数的 *"prototype"* 属性所得的值是 Object，则从该属性获取该值。否则，使用构造函数所属领域中由 _intrinsicDefaultProto_ 指定的内在对象。</dd>
+        <dd>它确定使用特定构造函数构造的对象应使用的 [[Prototype]] 值。如果读取构造函数的 *"prototype"* 属性所得的值是 Object，则从该属性获取该值。否则，使用构造函数的 Realm 中由 _intrinsicDefaultProto_ 指定的内在对象。</dd>
       </dl>
       <emu-alg>
         1. 断言：_intrinsicDefaultProto_ 是本规范中某个内在对象的名称。对应对象必须是预期用作对象 [[Prototype]] 值的内在对象。
         1. 令 _proto_ 为 ? Get(_ctor_, *"prototype"*)。
         1. 如果 _proto_ 是一个 Object，则返回 _proto_。
-        1. 注：从 _ctor_ 所属领域获取的回退值与正在运行的执行上下文无关。
+        1. 注：从 _ctor_ 的 Realm 获取的回退值与正在运行的执行上下文无关。
         1. 令 _realm_ 为 ? GetFunctionRealm(_ctor_)。
         1. 返回 _realm_.[[Intrinsics]] 中由 _intrinsicDefaultProto_ 标识的字段的值。
       </emu-alg>

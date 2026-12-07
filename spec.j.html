@@ -30053,13 +30053,13 @@
     <p>実装は、次の方法でこの仕様を拡張してはなりません。</p>
     <ul>
       <li>
-        strict モードコード内で構文上のコンストラクターを使用して定義された ECMAScript 関数オブジェクトには、*"caller"* または *"arguments"* という名前の独自プロパティを作成してはなりません。このような独自プロパティは、定義が strict モードコードに含まれているかどうかにかかわらず、|ArrowFunction|、|MethodDefinition|、|GeneratorDeclaration|、|GeneratorExpression|、|AsyncGeneratorDeclaration|、|AsyncGeneratorExpression|、|ClassDeclaration|、|ClassExpression|、|AsyncFunctionDeclaration|、|AsyncFunctionExpression|、または |AsyncArrowFunction| を使用して定義された関数オブジェクトについても作成してはなりません。組込み関数、Function コンストラクターを使用して作成された strict 関数、Generator コンストラクターを使用して作成されたジェネレーター関数、AsyncFunction コンストラクターを使用して作成された async 関数、および `bind` メソッドを使用して作成された関数についても、このような独自プロパティを作成してはなりません。
+        strict モードコード内で構文上のコンストラクターを使用して定義された ECMAScript 関数オブジェクトには、*"caller"* または *"arguments"* という名前の自身のプロパティを作成してはなりません。このような自身のプロパティは、定義が strict モードコードに含まれているかどうかにかかわらず、|ArrowFunction|、|MethodDefinition|、|GeneratorDeclaration|、|GeneratorExpression|、|AsyncGeneratorDeclaration|、|AsyncGeneratorExpression|、|ClassDeclaration|、|ClassExpression|、|AsyncFunctionDeclaration|、|AsyncFunctionExpression|、または |AsyncArrowFunction| を使用して定義された関数オブジェクトについても作成してはなりません。組込み関数、Function コンストラクターを使用して作成された strict 関数、Generator コンストラクターを使用して作成されたジェネレーター関数、AsyncFunction コンストラクターを使用して作成された async 関数、および `bind` メソッドを使用して作成された関数についても、このような自身のプロパティを作成してはなりません。
       </li>
       <li>
-        実装が任意の関数オブジェクトを *"caller"* という名前の独自プロパティで拡張する場合、[[Get]] または [[GetOwnProperty]] を使用して観測されるそのプロパティの値は strict 関数オブジェクトであってはなりません。それがアクセサープロパティである場合、そのプロパティの [[Getter]] 属性の値である関数は、呼び出されたときに strict 関数を決して返してはなりません。
+        実装が任意の関数オブジェクトを *"caller"* という名前の自身のプロパティで拡張する場合、[[Get]] または [[GetOwnProperty]] を使用して観測されるそのプロパティの値は strict 関数オブジェクトであってはなりません。それがアクセサープロパティである場合、そのプロパティの [[Getter]] 属性の値である関数は、呼び出されたときに strict 関数を決して返してはなりません。
       </li>
       <li>
-        mapped arguments オブジェクトも unmapped arguments オブジェクトも、*"caller"* という名前の独自プロパティを持つように作成してはなりません。
+        mapped arguments オブジェクトも unmapped arguments オブジェクトも、*"caller"* という名前の自身のプロパティを持つように作成してはなりません。
       </li>
       <li>
         `toLocaleString` という名前のものなど、ECMA-402 で規定されている組込みメソッドの動作は、ECMA-402 で規定されている場合を除いて拡張してはなりません。
@@ -30976,7 +30976,7 @@
 
       <emu-clause id="sec-object.assign" type="built-in function">
         <h1>Object.assign ( _target_, ..._sources_ )</h1>
-        <p>この関数は、1つ以上のソースオブジェクトから、すべての列挙可能な独自プロパティの値を _target_ オブジェクトへコピーします。</p>
+        <p>この関数は、1つ以上のソースオブジェクトから、すべての列挙可能な自身のプロパティの値を _target_ オブジェクトへコピーします。</p>
         <p>呼び出されたとき、次の手順を実行します。</p>
         <emu-alg>
           1. _targetObj_ を ? ToObject(_target_) とする。
@@ -31010,7 +31010,7 @@
 
       <emu-clause id="sec-object.defineproperties" type="built-in function">
         <h1>Object.defineProperties ( _obj_, _properties_ )</h1>
-        <p>この関数は、オブジェクトに独自プロパティを追加し、または既存の独自プロパティの属性を更新します。</p>
+        <p>この関数は、オブジェクトに自身のプロパティを追加し、または既存の自身のプロパティの属性を更新します。</p>
         <p>呼び出されたとき、次の手順を実行します。</p>
         <emu-alg>
           1. _obj_ が Object でない場合、*TypeError* 例外をスローする。
@@ -31045,7 +31045,7 @@
 
       <emu-clause id="sec-object.defineproperty" type="built-in function">
         <h1>Object.defineProperty ( _obj_, _key_, _attrs_ )</h1>
-        <p>この関数は、オブジェクトに独自プロパティを追加し、または既存の独自プロパティの属性を更新します。</p>
+        <p>この関数は、オブジェクトに自身のプロパティを追加し、または既存の自身のプロパティの属性を更新します。</p>
         <p>呼び出されたとき、次の手順を実行します。</p>
         <emu-alg>
           1. _obj_ が Object でない場合、*TypeError* 例外をスローする。
@@ -31083,7 +31083,7 @@
         <emu-alg>
           1. ? RequireObjectCoercible(_iterable_) を実行する。
           1. _obj_ を OrdinaryObjectCreate(%Object.prototype%) とする。
-          1. 表明: _obj_ は独自プロパティを持たない拡張可能な通常オブジェクトである。
+          1. 表明: _obj_ は自身のプロパティを持たない拡張可能な通常オブジェクトである。
           1. _closure_ を、パラメーター (_key_, _value_) を持ち、_obj_ を捕捉し、呼び出されたときに次の手順を実行する新しい Abstract Closure とする。
             1. _propertyKey_ を ? ToPropertyKey(_key_) とする。
             1. ! CreateDataPropertyOrThrow(_obj_, _propertyKey_, _value_) を実行する。
@@ -41778,10 +41778,10 @@ THH:mm:ss.sss
 
       <emu-clause id="sec-properties-of-array-instances-length">
         <h1>length</h1>
-        <p>Array インスタンスの *"length"* プロパティはデータプロパティであり、その値は、名前が配列インデックスであるすべての configurable な独自プロパティの名前より常に数値的に大きくなります。</p>
+        <p>Array インスタンスの *"length"* プロパティはデータプロパティであり、その値は、名前が配列インデックスであるすべての configurable な自身のプロパティの名前より常に数値的に大きくなります。</p>
         <p>*"length"* プロパティは初期状態で属性 { [[Writable]]: *true*, [[Enumerable]]: *false*, [[Configurable]]: *false* } を持ちます。</p>
         <emu-note>
-          <p>*"length"* プロパティの値を減少させると、配列インデックスが古い長さの値と新しい長さの値の間にある独自配列要素が削除されるという副作用があります。ただし、non-configurable プロパティは削除できません。Array の *"length"* プロパティを、その配列に存在する non-configurable な<emu-xref href="#array-index">配列インデックス付き</emu-xref>プロパティの最大の数値独自プロパティ名以下の数値に設定しようとすると、length はその non-configurable な数値独自プロパティ名より1大きい数値に設定されます。<emu-xref href="#sec-array-exotic-objects-defineownproperty-p-desc"></emu-xref> を参照してください。</p>
+          <p>*"length"* プロパティの値を減少させると、配列インデックスが古い長さの値と新しい長さの値の間にある独自配列要素が削除されるという副作用があります。ただし、non-configurable プロパティは削除できません。Array の *"length"* プロパティを、その配列に存在する non-configurable な<emu-xref href="#array-index">配列インデックス付き</emu-xref>プロパティの最大の数値自身のプロパティ名以下の数値に設定しようとすると、length はその non-configurable な数値自身のプロパティ名より1大きい数値に設定されます。<emu-xref href="#sec-array-exotic-objects-defineownproperty-p-desc"></emu-xref> を参照してください。</p>
         </emu-note>
       </emu-clause>
     </emu-clause>
@@ -51497,7 +51497,7 @@ THH:mm:ss.sss
     <emu-clause id="sec-generatorfunction-instances">
       <h1>GeneratorFunction インスタンス</h1>
       <p>すべての GeneratorFunction インスタンスは ECMAScript 関数オブジェクトであり、<emu-xref href="#table-internal-slots-of-ecmascript-function-objects"></emu-xref> に列挙される内部スロットを持ちます。そのようなすべてのインスタンスについて、[[IsClassConstructor]] 内部スロットの値は *false* です。</p>
-      <p>各 GeneratorFunction インスタンスは次の own プロパティを持ちます。</p>
+      <p>各 GeneratorFunction インスタンスは次の 自身のプロパティを持ちます。</p>
 
       <emu-clause id="sec-generatorfunction-instances-length">
         <h1>length</h1>
@@ -51599,7 +51599,7 @@ THH:mm:ss.sss
     <emu-clause id="sec-asyncgeneratorfunction-instances">
       <h1>AsyncGeneratorFunction インスタンス</h1>
       <p>すべての AsyncGeneratorFunction インスタンスは ECMAScript 関数オブジェクトであり、<emu-xref href="#table-internal-slots-of-ecmascript-function-objects"></emu-xref> に列挙される内部スロットを持ちます。そのようなすべてのインスタンスについて、[[IsClassConstructor]] 内部スロットの値は *false* です。</p>
-      <p>各 AsyncGeneratorFunction インスタンスは次の own プロパティを持ちます。</p>
+      <p>各 AsyncGeneratorFunction インスタンスは次の 自身のプロパティを持ちます。</p>
 
       <emu-clause id="sec-asyncgeneratorfunction-instance-length">
         <h1>length</h1>
@@ -52410,7 +52410,7 @@ THH:mm:ss.sss
       <h1>AsyncFunction インスタンス</h1>
 
       <p>すべての AsyncFunction インスタンスは ECMAScript 関数オブジェクトであり、<emu-xref href="#table-internal-slots-of-ecmascript-function-objects"></emu-xref> に列挙される内部スロットを持ちます。そのようなすべてのインスタンスについて、[[IsClassConstructor]] 内部スロットの値は *false* です。AsyncFunction インスタンスはコンストラクターではなく、[[Construct]] 内部メソッドを持ちません。AsyncFunction インスタンスは constructable ではないため、prototype プロパティを持ちません。</p>
-      <p>各 AsyncFunction インスタンスは次の own プロパティを持ちます。</p>
+      <p>各 AsyncFunction インスタンスは次の 自身のプロパティを持ちます。</p>
 
       <emu-clause id="sec-async-function-instances-length">
         <h1>length</h1>
@@ -52731,7 +52731,7 @@ THH:mm:ss.sss
   <emu-clause id="sec-module-namespace-objects">
     <h1>Module Namespace オブジェクト</h1>
     <p>Module Namespace Object は、モジュールがエクスポートした束縛への実行時のプロパティベースのアクセスを提供する module namespace 特殊オブジェクトです。Module Namespace Object にはコンストラクター関数はありません。代わりに、|NameSpaceImport| を含む |ImportDeclaration| によってインポートされる各モジュールについて、そのようなオブジェクトが作成されます。</p>
-    <p><emu-xref href="#sec-module-namespace-exotic-objects"></emu-xref> で指定されるプロパティに加えて、各 Module Namespace Object は次の own プロパティを持ちます。</p>
+    <p><emu-xref href="#sec-module-namespace-exotic-objects"></emu-xref> で指定されるプロパティに加えて、各 Module Namespace Object は次の 自身のプロパティを持ちます。</p>
 
     <emu-clause oldids="sec-@@tostringtag" id="sec-%symbol.tostringtag%">
       <h1>%Symbol.toStringTag%</h1>
@@ -54886,7 +54886,7 @@ THH:mm:ss.sss
 
 <emu-annex id="sec-corrections-and-clarifications-in-ecmascript-2015-with-possible-compatibility-impact">
   <h1>互換性に影響する可能性のある ECMAScript 2015 の修正と明確化</h1>
-  <p><emu-xref href="#sec-candeclareglobalvar"></emu-xref>-<emu-xref href="#sec-createglobalfunctionbinding"></emu-xref> Edition 5 および 5.1 では、新しいグローバル宣言に対応するグローバルオブジェクトのプロパティがすでに存在するかどうかを判断するために、プロパティ存在テストを使用していました。ECMAScript 2015 は own プロパティ存在テストを使用します。これは、Web ブラウザーで最も一般的に実装されてきたものに対応します。</p>
+  <p><emu-xref href="#sec-candeclareglobalvar"></emu-xref>-<emu-xref href="#sec-createglobalfunctionbinding"></emu-xref> Edition 5 および 5.1 では、新しいグローバル宣言に対応するグローバルオブジェクトのプロパティがすでに存在するかどうかを判断するために、プロパティ存在テストを使用していました。ECMAScript 2015 は 自身のプロパティ存在テストを使用します。これは、Web ブラウザーで最も一般的に実装されてきたものに対応します。</p>
   <p><emu-xref href="#sec-array-exotic-objects-defineownproperty-p-desc"></emu-xref>: 第5版では、現在の配列長の取得を、配列インデックスまたは新しい長さ値の整数変換より前に移動しました。しかし、変換処理に配列長を変更する副作用がある場合、取得した長さ値は無効になる可能性がありました。ECMAScript 2015 は、そのような副作用が発生する可能性の後に現在の配列長を取得しなければならないと規定します。</p>
   <p><emu-xref href="#sec-timeclip"></emu-xref>: 以前の版では、TimeClip 抽象操作が 0 の時刻値の表現として *+0*<sub>𝔽</sub> または *-0*<sub>𝔽</sub> のいずれかを返すことを許可していました。ECMAScript 2015 は、常に *+0*<sub>𝔽</sub> を返すと規定します。これは、ECMAScript 2015 では Date の時刻値が観測可能な *-0*<sub>𝔽</sub> になることはなく、時刻値を返すメソッドも *-0*<sub>𝔽</sub> を返さないことを意味します。</p>
   <p><emu-xref href="#sec-date-time-string-format"></emu-xref>: UTC オフセット表現が存在しない場合、ローカルタイムゾーンが使用されます。Edition 5.1 は、欠落したタイムゾーンを *"z"* として解釈するべきであると誤って記述していました。</p>
@@ -54919,17 +54919,17 @@ THH:mm:ss.sss
   <p><emu-xref href="#sec-try-statement"></emu-xref>: ECMAScript 2015 では、|Catch| 節が |Catch| 節のパラメーターに現れるものと同じ |Identifier| に対する `var` 宣言を含むことは早期エラーです。以前の版では、そのような変数宣言は外側の変数環境でインスタンス化されますが、その宣言の |Initializer| 値は |Catch| パラメーターへ代入されていました。</p>
   <p><emu-xref href="#sec-try-statement"></emu-xref>、<emu-xref href="#sec-evaldeclarationinstantiation"></emu-xref>: ECMAScript 2015 では、|Catch| 節が、eval コード内に |Catch| 節のパラメーターに現れるものと同じ |Identifier| を束縛する `var` または `FunctionDeclaration` 宣言を含む非 strict の direct `eval` を評価した場合、実行時 *SyntaxError* がスローされます。</p>
   <p><emu-xref href="#sec-try-statement-runtime-semantics-evaluation"></emu-xref>: ECMAScript 2015 では、|TryStatement| の結果が値 ~empty~ になることはありません。|TryStatement| の |Block| 部分が ~empty~ を含む正常完了に評価される場合、|TryStatement| の結果は *undefined* です。|TryStatement| の |Block| 部分がスロー完了に評価され、かつ ~empty~ を含む正常完了に評価される |Catch| 部分を持つ場合、|Finally| 節がないか、その |Finally| 節が ~empty~ の正常完了に評価される場合、|TryStatement| の結果は *undefined* です。</p>
-  <p><emu-xref href="#sec-runtime-semantics-methoddefinitionevaluation"></emu-xref> ECMAScript 2015 では、|ObjectLiteral| 内のアクセサープロパティの [[Getter]] または [[Setter]] 属性の値として作成される関数オブジェクトはコンストラクター関数ではなく、*"prototype"* own プロパティを持ちません。以前の版では、それらはコンストラクターであり、*"prototype"* プロパティを持っていました。</p>
-  <p><emu-xref href="#sec-object.freeze"></emu-xref>: ECMAScript 2015 では、`Object.freeze` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-runtime-semantics-methoddefinitionevaluation"></emu-xref> ECMAScript 2015 では、|ObjectLiteral| 内のアクセサープロパティの [[Getter]] または [[Setter]] 属性の値として作成される関数オブジェクトはコンストラクター関数ではなく、*"prototype"* 自身のプロパティを持ちません。以前の版では、それらはコンストラクターであり、*"prototype"* プロパティを持っていました。</p>
+  <p><emu-xref href="#sec-object.freeze"></emu-xref>: ECMAScript 2015 では、`Object.freeze` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
   <p><emu-xref href="#sec-object.getownpropertydescriptor"></emu-xref>: ECMAScript 2015 では、`Object.getOwnPropertyDescriptor` の引数がオブジェクトでない場合、ToObject を使用して引数を強制変換しようとします。強制変換に成功した場合、その結果が元の引数値の代わりに使用されます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
   <p><emu-xref href="#sec-object.getownpropertynames"></emu-xref>: ECMAScript 2015 では、`Object.getOwnPropertyNames` の引数がオブジェクトでない場合、ToObject を使用して引数を強制変換しようとします。強制変換に成功した場合、その結果が元の引数値の代わりに使用されます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
   <p><emu-xref href="#sec-object.getprototypeof"></emu-xref>: ECMAScript 2015 では、`Object.getPrototypeOf` の引数がオブジェクトでない場合、ToObject を使用して引数を強制変換しようとします。強制変換に成功した場合、その結果が元の引数値の代わりに使用されます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
-  <p><emu-xref href="#sec-object.isextensible"></emu-xref>: ECMAScript 2015 では、`Object.isExtensible` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
-  <p><emu-xref href="#sec-object.isfrozen"></emu-xref>: ECMAScript 2015 では、`Object.isFrozen` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
-  <p><emu-xref href="#sec-object.issealed"></emu-xref>: ECMAScript 2015 では、`Object.isSealed` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-object.isextensible"></emu-xref>: ECMAScript 2015 では、`Object.isExtensible` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-object.isfrozen"></emu-xref>: ECMAScript 2015 では、`Object.isFrozen` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-object.issealed"></emu-xref>: ECMAScript 2015 では、`Object.isSealed` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
   <p><emu-xref href="#sec-object.keys"></emu-xref>: ECMAScript 2015 では、`Object.keys` の引数がオブジェクトでない場合、ToObject を使用して引数を強制変換しようとします。強制変換に成功した場合、その結果が元の引数値の代わりに使用されます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
-  <p><emu-xref href="#sec-object.preventextensions"></emu-xref>: ECMAScript 2015 では、`Object.preventExtensions` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
-  <p><emu-xref href="#sec-object.seal"></emu-xref>: ECMAScript 2015 では、`Object.seal` の引数がオブジェクトでない場合、own プロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-object.preventextensions"></emu-xref>: ECMAScript 2015 では、`Object.preventExtensions` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
+  <p><emu-xref href="#sec-object.seal"></emu-xref>: ECMAScript 2015 では、`Object.seal` の引数がオブジェクトでない場合、自身のプロパティを持たない非拡張可能な通常オブジェクトであるかのように扱われます。以前の版では、オブジェクトでない引数は常に *TypeError* をスローさせていました。</p>
   <p><emu-xref href="#sec-function.prototype.bind"></emu-xref>: ECMAScript 2015 では、bound function の [[Prototype]] 内部スロットは、そのターゲット関数の [[GetPrototypeOf]] 値に設定されます。以前の版では、[[Prototype]] は常に %Function.prototype% に設定されていました。</p>
   <p><emu-xref href="#sec-function-instances-length"></emu-xref>: ECMAScript 2015 では、関数インスタンスの *"length"* プロパティは configurable です。以前の版では configurable ではありませんでした。</p>
   <p><emu-xref href="#sec-properties-of-the-nativeerror-constructors"></emu-xref>: ECMAScript 2015 では、_NativeError_ コンストラクターの [[Prototype]] 内部スロットは Error コンストラクターです。以前の版では Function prototype オブジェクトでした。</p>

@@ -1,0 +1,44 @@
+diff -ru /tmp/emu7orig/package/lib/type-display.js /tmp/emu7/package/lib/type-display.js
+--- /tmp/emu7orig/package/lib/type-display.js	2026-11-22 09:43:03.000000000 +0000
++++ /tmp/emu7/package/lib/type-display.js	2026-12-07 12:16:58.982363070 +0000
+@@ -344,17 +344,17 @@
+     'epoch nanoseconds counts': ['纪元纳秒计数', 'エポックナノ秒カウント', 'epoch 나노초 수'],
+     'immutable prototype exotic object': [
+         '不可变原型特异对象',
+-        '不変プロトタイプエキゾチックオブジェクト',
++        '不変プロトタイプ特殊オブジェクト',
+         '불변 프로토타입 특수 객체',
+     ],
+     'module namespace exotic object': [
+         '模块命名空间特异对象',
+-        'モジュール名前空間エキゾチックオブジェクト',
++        'Module Namespace 特殊オブジェクト',
+         '모듈 네임스페이스 특수 객체',
+     ],
+     'bound function exotic object': [
+         '绑定函数特异对象',
+-        '束縛関数エキゾチックオブジェクト',
++        '束縛関数特殊オブジェクト',
+         '바인딩된 함수 특수 객체',
+     ],
+     'Abstract Closure that takes a List of ECMAScript language values and returns an ECMAScript language value': [
+@@ -553,7 +553,7 @@
+     const exotic = bare.match(/^(.*) exotic objects?$/);
+     if (exotic) {
+         return term(input, exotic[1] +
+-            (0, i18n_1.pick)(spec, ' exotic object', ' 特异对象', 'エキゾチックオブジェクト', ' 특수 객체'));
++            (0, i18n_1.pick)(spec, ' exotic object', ' 特异对象', ' 特殊オブジェクト', ' 특수 객체'));
+     }
+     // ECMAScript type names and identifiers are code vocabulary, not prose.
+     const primitives = ['Boolean', 'String', 'Object', 'Number', 'BigInt', 'Symbol'];
+diff -ru /tmp/emu7orig/package/package.json /tmp/emu7/package/package.json
+--- /tmp/emu7orig/package/package.json	2026-11-22 09:43:03.000000000 +0000
++++ /tmp/emu7/package/package.json	2026-12-07 12:16:59.442296183 +0000
+@@ -1,6 +1,6 @@
+ {
+   "name": "ecmarkup",
+-  "version": "25.0.2-cjk.7",
++  "version": "25.0.2-cjk.8",
+   "description": "Custom element definitions and core utilities for markup that specifies ECMAScript and related technologies.",
+   "main": "lib/ecmarkup.js",
+   "typings": "lib/ecmarkup.d.ts",
