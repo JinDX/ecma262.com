@@ -7274,9 +7274,9 @@
         1. _method_ が存在する場合、
           1. 表明: _value_ は *undefined* である。
           1. _resource_ を DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: _kind_, [[DisposeMethod]]: _method_ } とする。
-        1. そうでなく、_value_ が *null* または *undefined* のいずれかである場合、
+        1. そうでなく、_value_ が *undefined* または *null* のいずれかである場合、
           1. _kind_ が ~sync-dispose~ である場合、~unused~ を返す。
-          1. 注記: _value_ が *null* または *undefined* のいずれかであり、_kind_ が ~async-dispose~ である場合、後でリソースが破棄されるときにも Await を実行することを保証するため、そのリソースが評価されたことを記録する。
+          1. 注記: _value_ が *undefined* または *null* のいずれかであり、_kind_ が ~async-dispose~ である場合、後でリソースが破棄されるときにも Await を実行することを保証するため、そのリソースが評価されたことを記録する。
           1. _resource_ を DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: ~async-dispose~, [[DisposeMethod]]: *undefined* } とする。
         1. そうでない場合、
           1. _method_ を ? GetDisposeMethod(_value_, _kind_) に設定する。
@@ -7354,7 +7354,7 @@
           1. そうでない場合、
             1. 表明: _kind_ は ~async-dispose~ である。
             1. _needsAwait_ を *true* に設定する。
-            1. 注記: これは、`await using` 宣言の初期化値が *null* または *undefined* のいずれかであった場合だけを示し得る。
+            1. 注記: これは、`await using` 宣言の初期化値が *undefined* または *null* のいずれかであった場合だけを示し得る。
         1. _needsAwait_ が *true* かつ _hasAwaited_ が *false* である場合、
           1. ! Await(*undefined*) を実行する。
         1. 注記: この時点以降、_disposableResourceStack_ が再び使用されることはない。実装では、ガベージコレクションなどによって _disposableResourceStack_ の内容を破棄できる。
@@ -35757,7 +35757,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-timezoneestring" type="abstract operation">
           <h1>
             TimeZoneString (
-              _tv_: an integral Number,
+              _tv_: a finite time value,
             ): a String
           </h1>
           <dl class="header">
@@ -35785,7 +35785,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-todatestring" type="abstract operation">
           <h1>
             ToDateString (
-              _tv_: an integral Number or *NaN*,
+              _tv_: a time value,
             ): a String
           </h1>
           <dl class="header">
@@ -39354,7 +39354,7 @@ THH:mm:ss.sss
           </h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>_codePoint_ に一致する |Pattern| を表す String を返します。_codePoint_ が空白または ASCII punctuator である場合、返される値はエスケープシーケンスです。それ以外の場合、返される値は _codePoint_ 自身の String 表現です。</dd>
+            <dd>_codePoint_ に一致する |Pattern| を表す文字列を返す。結果はエスケープシーケンスまたは _codePoint_ の UTF-16 符号化である。</dd>
           </dl>
 
           <emu-alg>
@@ -39904,6 +39904,7 @@ THH:mm:ss.sss
               1. _lastIndex_ を AdvanceStringIndex(_string_, _lastIndex_, _fullUnicode_) に設定する。
             1. そうでない場合、
               1. 表明: _result_ は MatchState である。
+              1. _fullUnicode_ が *true* なら、_lastIndex_ を GetStringIndex(_string_, _inputIndex_) に設定する。
               1. _matchSucceeded_ を *true* に設定する。
           1. _endIndex_ を _result_.[[EndIndex]] とする。
           1. _fullUnicode_ が *true* である場合、_endIndex_ を GetStringIndex(_string_, _endIndex_) に設定する。
@@ -41357,6 +41358,7 @@ THH:mm:ss.sss
           1. [id="step-array-sort-comparefn"] _comparator_ が *undefined* でなく、IsCallable(_comparator_) が *false* である場合、*TypeError* 例外をスローする。
           1. _obj_ を ? ToObject(*this* 値) とする。
           1. [id="step-array-sort-len"] _length_ を ? LengthOfArrayLike(_obj_) とする。
+          1. _length_ ≤ 1 なら、_obj_ を返す。
           1. _sortCompare_ を、_comparator_ を捕捉し、パラメーター (_x_, _y_) を持ち、呼び出されたときに次の手順を実行する新しい Abstract Closure とする。
             1. ? CompareArrayElements(_x_, _y_, _comparator_) を返す。
           1. [id="step-array-sortindexedproperties"] _sortedList_ を ? SortIndexedProperties(_obj_, _length_, _sortCompare_, ~skip-holes~) とする。

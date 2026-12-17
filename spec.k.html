@@ -7274,9 +7274,9 @@
         1. _method_가 존재하면, 다음을 수행합니다.
           1. 단언: _value_는 *undefined*입니다.
           1. _resource_를 DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: _kind_, [[DisposeMethod]]: _method_ }로 둡니다.
-        1. 그렇지 않고 _value_가 *null* 또는 *undefined*이면, 다음을 수행합니다.
+        1. 그렇지 않고 _value_가 *undefined* 또는 *null*이면, 다음을 수행합니다.
           1. _kind_가 ~sync-dispose~이면, ~unused~를 반환합니다.
-          1. 참고: _value_가 *null* 또는 *undefined*이고 _kind_가 ~async-dispose~이면, 나중에 리소스를 폐기할 때에도 Await를 수행하도록 보장하기 위해 해당 리소스가 평가되었음을 기록합니다.
+          1. 참고: _value_가 *undefined* 또는 *null*이고 _kind_가 ~async-dispose~이면, 나중에 리소스를 폐기할 때에도 Await를 수행하도록 보장하기 위해 해당 리소스가 평가되었음을 기록합니다.
           1. _resource_를 DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: ~async-dispose~, [[DisposeMethod]]: *undefined* }로 둡니다.
         1. 그렇지 않으면,
           1. _method_를 ? GetDisposeMethod(_value_, _kind_)로 설정합니다.
@@ -7354,7 +7354,7 @@
           1. 그렇지 않으면,
             1. 단언: _kind_는 ~async-dispose~입니다.
             1. _needsAwait_를 *true*로 설정합니다.
-            1. 참고: 이는 `await using` 선언의 초기화 값이 *null* 또는 *undefined*였던 경우만 나타낼 수 있습니다.
+            1. 참고: 이는 `await using` 선언의 초기화 값이 *undefined* 또는 *null*였던 경우만 나타낼 수 있습니다.
         1. _needsAwait_가 *true*이고 _hasAwaited_가 *false*이면, 다음을 수행합니다.
           1. ! Await(*undefined*)를 수행합니다.
         1. 참고: 이 시점 이후 _disposableResourceStack_은 다시 사용되지 않습니다. 구현체에서는 가비지 컬렉션 등의 방법으로 _disposableResourceStack_의 내용을 버릴 수 있습니다.
@@ -35758,7 +35758,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-timezoneestring" type="abstract operation">
           <h1>
             TimeZoneString (
-              _tv_: an integral Number,
+              _tv_: a finite time value,
             ): a String
           </h1>
           <dl class="header">
@@ -35786,7 +35786,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-todatestring" type="abstract operation">
           <h1>
             ToDateString (
-              _tv_: an integral Number or *NaN*,
+              _tv_: a time value,
             ): a String
           </h1>
           <dl class="header">
@@ -39355,7 +39355,7 @@ THH:mm:ss.sss
           </h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>_codePoint_와 일치하는 |Pattern|을 나타내는 String을 반환합니다. _codePoint_가 공백 또는 ASCII 문장 부호이면 반환 값은 이스케이프 시퀀스입니다. 그렇지 않으면 반환 값은 _codePoint_ 자체의 String 표현입니다.</dd>
+            <dd>_codePoint_에 일치하는 |Pattern|을 나타내는 문자열을 반환합니다. 결과는 이스케이프 시퀀스 또는 _codePoint_의 UTF-16 인코딩입니다.</dd>
           </dl>
 
           <emu-alg>
@@ -39905,6 +39905,7 @@ THH:mm:ss.sss
               1. _lastIndex_를 AdvanceStringIndex(_string_, _lastIndex_, _fullUnicode_)로 설정합니다.
             1. 그렇지 않으면,
               1. 단언: _result_는 MatchState입니다.
+              1. _fullUnicode_가 *true*이면 _lastIndex_를 GetStringIndex(_string_, _inputIndex_)로 설정합니다.
               1. _matchSucceeded_를 *true*로 설정합니다.
           1. _endIndex_를 _result_.[[EndIndex]]로 둡니다.
           1. _fullUnicode_가 *true*이면 _endIndex_를 GetStringIndex(_string_, _endIndex_)로 설정합니다.
@@ -41358,6 +41359,7 @@ THH:mm:ss.sss
           1. [id="step-array-sort-comparefn"] _comparator_가 *undefined*가 아니고 IsCallable(_comparator_)이 *false*이면 *TypeError* 예외를 던집니다.
           1. _obj_를 ? ToObject(*this* 값)으로 둡니다.
           1. [id="step-array-sort-len"] _length_를 ? LengthOfArrayLike(_obj_)로 둡니다.
+          1. _length_ ≤ 1이면 _obj_를 반환합니다.
           1. _sortCompare_를 _comparator_를 캡처하고 호출될 때 다음 단계를 수행하는 매개변수 (_x_, _y_)를 갖는 새로운 Abstract Closure로 둡니다:
             1. ? CompareArrayElements(_x_, _y_, _comparator_)를 반환합니다.
           1. [id="step-array-sortindexedproperties"] _sortedList_를 ? SortIndexedProperties(_obj_, _length_, _sortCompare_, ~skip-holes~)로 둡니다.

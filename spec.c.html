@@ -7274,9 +7274,9 @@
         1. 如果存在 _method_，则
           1. 断言：_value_ 是 *undefined*。
           1. 令 _resource_ 为 DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: _kind_, [[DisposeMethod]]: _method_ }。
-        1. 否则如果 _value_ 是 *null* 或 *undefined*，则
+        1. 否则如果 _value_ 是 *undefined* 或 *null*，则
           1. 如果 _kind_ 是 ~sync-dispose~，则返回 ~unused~。
-          1. 注：当 _value_ 是 *null* 或 *undefined* 且 _kind_ 是 ~async-dispose~ 时，我们会记录该资源已被求值，以确保稍后释放资源时仍会执行一次 Await。
+          1. 注：当 _value_ 是 *undefined* 或 *null* 且 _kind_ 是 ~async-dispose~ 时，我们会记录该资源已被求值，以确保稍后释放资源时仍会执行一次 Await。
           1. 令 _resource_ 为 DisposableResource Record { [[ResourceValue]]: *undefined*, [[Kind]]: ~async-dispose~, [[DisposeMethod]]: *undefined* }。
         1. 否则，
           1. 将 _method_ 设置为 ? GetDisposeMethod(_value_, _kind_)。
@@ -7354,7 +7354,7 @@
           1. 否则，
             1. 断言：_kind_ 是 ~async-dispose~。
             1. 将 _needsAwait_ 设置为 *true*。
-            1. 注：这只能表示 `await using` 声明的初始化值为 *null* 或 *undefined* 的情况。
+            1. 注：这只能表示 `await using` 声明的初始化值为 *undefined* 或 *null* 的情况。
         1. 如果 _needsAwait_ 是 *true* 且 _hasAwaited_ 是 *false*，则
           1. 执行 ! Await(*undefined*)。
         1. 注：此时将永远不会再次使用 _disposableResourceStack_。实现可以丢弃 _disposableResourceStack_ 的内容，例如通过垃圾回收。
@@ -35763,7 +35763,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-timezoneestring" type="abstract operation">
           <h1>
             TimeZoneString (
-              _tv_: an integral Number,
+              _tv_: a finite time value,
             ): a String
           </h1>
           <dl class="header">
@@ -35791,7 +35791,7 @@ THH:mm:ss.sss
         <emu-clause id="sec-todatestring" type="abstract operation">
           <h1>
             ToDateString (
-              _tv_: an integral Number or *NaN*,
+              _tv_: a time value,
             ): a String
           </h1>
           <dl class="header">
@@ -39360,7 +39360,7 @@ THH:mm:ss.sss
           </h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>它返回一个表示用于匹配 _codePoint_ 的 |Pattern| 的 String。如果 _codePoint_ 是空白或 ASCII 标点符号，则返回值是转义序列。否则，返回值是 _codePoint_ 本身的 String 表示。</dd>
+            <dd>它返回一个字符串，表示用于匹配 _codePoint_ 的 |Pattern|。结果是转义序列或 _codePoint_ 的 UTF-16 编码。</dd>
           </dl>
 
           <emu-alg>
@@ -39910,6 +39910,7 @@ THH:mm:ss.sss
               1. 将 _lastIndex_ 设置为 AdvanceStringIndex(_string_, _lastIndex_, _fullUnicode_)。
             1. 否则，
               1. 断言：_result_ 是 MatchState。
+              1. 如果 _fullUnicode_ 为 *true*，则将 _lastIndex_ 设为 GetStringIndex(_string_, _inputIndex_)。
               1. 将 _matchSucceeded_ 设置为 *true*。
           1. 令 _endIndex_ 为 _result_.[[EndIndex]]。
           1. 如果 _fullUnicode_ 是 *true*，则将 _endIndex_ 设置为 GetStringIndex(_string_, _endIndex_)。
@@ -41363,6 +41364,7 @@ THH:mm:ss.sss
           1. [id="step-array-sort-comparefn"] 如果 _comparator_ 不是 *undefined* 且 IsCallable(_comparator_) 是 *false*，则抛出 *TypeError* 异常。
           1. 令 _obj_ 为 ? ToObject(*this* value)。
           1. [id="step-array-sort-len"] 令 _length_ 为 ? LengthOfArrayLike(_obj_)。
+          1. 如果 _length_ ≤ 1，则返回 _obj_。
           1. 令 _sortCompare_ 为参数为 (_x_, _y_) 的新 Abstract Closure，它捕获 _comparator_，并在被调用时执行以下步骤：
             1. 返回 ? CompareArrayElements(_x_, _y_, _comparator_)。
           1. [id="step-array-sortindexedproperties"] 令 _sortedList_ 为 ? SortIndexedProperties(_obj_, _length_, _sortCompare_, ~skip-holes~)。
