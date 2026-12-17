@@ -25079,7 +25079,7 @@
         1. ~empty~를 반환합니다.
       </emu-alg>
       <emu-note>
-        <p>조기 오류 규칙은 이름이 *"constructor"*인 메서드 정의가 하나만 존재하고 접근자 프로퍼티 또는 제너레이터 정의가 아니도록 보장합니다.</p>
+        <p>조기 오류 규칙은 이름이 *"constructor"*인 비정적 메서드 정의가 최대 하나이고, 존재한다면 접근자나 제너레이터 등이 아닌 일반 <emu-xref href="#function-object">함수</emu-xref>임을 보장합니다.</p>
       </emu-note>
     </emu-clause>
 
@@ -32721,7 +32721,7 @@
       <emu-clause id="sec-number.issafeinteger" type="built-in function">
         <h1>Number.isSafeInteger ( _number_ )</h1>
         <emu-note>
-          <p>정수 _n_에 대한 Number 값이 다른 어떤 정수에 대한 Number 값도 아닌 경우에만 정수 _n_을 “<dfn id="safe-integer">안전한 정수</dfn>”라고 합니다.</p>
+          <p>정수 _n_은 그 절댓값이 2<sup>53</sup> - 1 이하인 경우에만, 그리고 그 경우에는 항상 “<dfn id="safe-integer">안전한 정수</dfn>”입니다. 안전한 정수의 Number 값은 다른 어떤 정수의 Number 값과도 다릅니다.</p>
         </emu-note>
         <p>이 함수는 호출될 때 다음 단계를 수행합니다:</p>
         <emu-alg>
@@ -32734,7 +32734,7 @@
       <emu-clause id="sec-number.max_safe_integer">
         <h1>Number.MAX_SAFE_INTEGER</h1>
         <emu-note>
-          <p>IEEE 754-2019의 정밀도 제한으로 인해 필요한 반올림 동작 때문에 `Number.MAX_SAFE_INTEGER`보다 큰 모든 정수에 대한 Number 값은 적어도 하나의 다른 정수와 공유됩니다. 따라서 이러한 큰 크기의 정수는 <emu-xref href="#safe-integer">안전하지</emu-xref> 않으며, Number 값으로 정확히 표현될 수 있거나 서로 구별될 수 있다고 보장되지 않습니다. 예를 들어 `9007199254740992`와 `9007199254740993`은 모두 Number 값 *9007199254740992*<sub>𝔽</sub>로 평가됩니다.</p>
+          <p>IEEE 754-2019의 정밀도 제한에 따른 반올림으로 인해 `Number.MAX_SAFE_INTEGER`보다 큰 정수는 다른 정수와 같은 Number 값을 가질 수 있습니다. 따라서 이러한 큰 크기의 정수는 <emu-xref href="#safe-integer">안전하지</emu-xref> 않으며, Number 값으로 정확히 표현될 수 있거나 서로 구별될 수 있다고 보장되지 않습니다. 예를 들어 `9007199254740992`와 `9007199254740993`은 모두 Number 값 *9007199254740992*<sub>𝔽</sub>로 평가됩니다.</p>
         </emu-note>
         <p>`Number.MAX_SAFE_INTEGER`의 값은 *9007199254740991*<sub>𝔽</sub> (𝔽(2<sup>53</sup> - 1))입니다.</p>
         <p>이 속성에는 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* } 특성이 있습니다.</p>
@@ -32749,7 +32749,7 @@
       <emu-clause id="sec-number.min_safe_integer">
         <h1>Number.MIN_SAFE_INTEGER</h1>
         <emu-note>
-          <p>IEEE 754-2019의 정밀도 제한으로 인해 필요한 반올림 동작 때문에 `Number.MIN_SAFE_INTEGER`보다 작은 모든 정수에 대한 Number 값은 적어도 하나의 다른 정수와 공유됩니다. 따라서 이러한 큰 크기의 정수는 <emu-xref href="#safe-integer">안전하지</emu-xref> 않으며, Number 값으로 정확히 표현될 수 있거나 서로 구별될 수 있다고 보장되지 않습니다. 예를 들어 `-9007199254740992`와 `-9007199254740993`은 모두 Number 값 *-9007199254740992*<sub>𝔽</sub>로 평가됩니다.</p>
+          <p>IEEE 754-2019의 정밀도 제한에 따른 반올림으로 인해 `Number.MIN_SAFE_INTEGER`보다 작은 정수는 다른 정수와 같은 Number 값을 가질 수 있습니다. 따라서 이러한 큰 크기의 정수는 <emu-xref href="#safe-integer">안전하지</emu-xref> 않으며, Number 값으로 정확히 표현될 수 있거나 서로 구별될 수 있다고 보장되지 않습니다. 예를 들어 `-9007199254740992`와 `-9007199254740993`은 모두 Number 값 *-9007199254740992*<sub>𝔽</sub>로 평가됩니다.</p>
         </emu-note>
         <p>`Number.MIN_SAFE_INTEGER`의 값은 *-9007199254740991*<sub>𝔽</sub> (𝔽(-(2<sup>53</sup> - 1)))입니다.</p>
         <p>이 속성에는 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* } 특성이 있습니다.</p>
@@ -34158,7 +34158,7 @@
 
         <p>
           ECMAScript의 시간대는 <dfn variants="time zone identifier">시간대 식별자</dfn>로 나타내며, 이는 0x0000부터 0x007F까지의 폐구간에 속하는 코드 단위만으로 구성된 String입니다.
-          ECMAScript 구현체가 지원하는 시간대는 AvailableNamedTimeZoneIdentifiers가 반환하는 Time Zone Identifier Record의 [[Identifier]] 필드로 나타내는 <dfn variants="available named time zone">사용 가능한 이름 있는 시간대</dfn>이거나, IsTimeZoneOffsetString이 *true*를 반환하는 String으로 나타내는 <dfn variants="offset time zone">오프셋 시간대</dfn>일 수 있습니다.
+          ECMAScript 구현체가 지원하는 시간대는 AvailableNamedTimeZoneIdentifiers가 반환하는 Time Zone Identifier Record의 [[Identifier]] 필드로 나타내는 <dfn variants="available named time zone">사용 가능한 이름 있는 시간대</dfn>이거나, ParseText(_s_, |UTCOffset|)가 파스 노드를 반환하는 String _s_으로 나타내는 <dfn variants="offset time zone">오프셋 시간대</dfn>일 수 있습니다.
         </p>
         <p>
           <dfn variants="primary time zone identifiers">주 시간대 식별자</dfn>는 사용 가능한 이름 있는 시간대의 기본 식별자입니다.
@@ -34304,7 +34304,7 @@
         <dl class="header">
           <dt>description</dt>
           <dd>
-            호스트 환경의 현재 시간대를 나타내는 String을 반환하며, 이는 IsTimeZoneOffsetString이 *true*를 반환하는 UTC 오프셋을 나타내는 String 또는 주 시간대 식별자 중 하나입니다.
+            호스트 환경의 현재 시간대를 나타내는 String을 반환합니다. 이는 ParseText(_s_, |UTCOffset|)가 파스 노드를 반환하는 String _s_ 또는 주 시간대 식별자입니다.
           </dd>
         </dl>
 
@@ -34338,8 +34338,9 @@
         </dl>
         <emu-alg>
           1. _systemTimeZoneIdentifier_를 SystemTimeZoneIdentifier()로 둡니다.
-          1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_)이 *true*이면, 다음을 수행합니다.
-            1. _offsetNanoseconds_를 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)으로 둡니다.
+          1. _parseResult_를 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)로 설정합니다.
+          1. _parseResult_가 파스 노드이면,
+            1. _offsetNanoseconds_를 _parseResult_의 ParseTimeZoneOffsetString로 설정합니다.
           1. 그렇지 않으면,
             1. _offsetNanoseconds_를 GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond)로 둡니다.
           1. _offsetMilliseconds_를 truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond)로 둡니다.
@@ -34373,8 +34374,9 @@
         <emu-alg>
           1. _t_가 유한 Number가 아니면 *NaN*을 반환합니다.
           1. _systemTimeZoneIdentifier_를 SystemTimeZoneIdentifier()로 둡니다.
-          1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_)이 *true*이면, 다음을 수행합니다.
-            1. _offsetNanoseconds_를 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)으로 둡니다.
+          1. _parseResult_를 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)로 설정합니다.
+          1. _parseResult_가 파스 노드이면,
+            1. _offsetNanoseconds_를 _parseResult_의 ParseTimeZoneOffsetString로 설정합니다.
           1. 그렇지 않으면,
             1. _possibleInstants_를 GetNamedTimeZoneEpochNanoseconds(_systemTimeZoneIdentifier_, YearFromTime(_t_), MonthFromTime(_t_) + 1, DateFromTime(_t_), HourFromTime(_t_), MinuteFromTime(_t_), SecondFromTime(_t_), MillisecondFromTime(_t_), 0, 0)으로 둡니다.
             1. 참고: 다음 단계는 _t_가 음의 시간대 전이에서 여러 번 반복되는 로컬 시간(예: 일광 절약 시간이 끝나거나 시간대 규칙 변경으로 시간대 오프셋이 감소하는 경우) 또는 양의 시간대 전이에서 건너뛴 로컬 시간(예: 일광 절약 시간이 시작되거나 시간대 규칙 변경으로 시간대 오프셋이 증가하는 경우)을 나타낼 때 _t_가 전이 이전의 시간대 오프셋을 사용하여 해석되도록 보장합니다.
@@ -34738,64 +34740,67 @@ THH:mm:ss.sss
             `.` `,`
         </emu-grammar>
 
-        <emu-clause id="sec-istimezoneoffsetstring" type="abstract operation">
-          <h1>
-            IsTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): a Boolean
-          </h1>
+        <emu-clause id="sec-runtime-semantics-parsetimezoneoffsetstring" oldids="sec-parsetimezoneoffsetstring sec-istimezoneoffsetstring" type="sdo">
+          <h1>Runtime Semantics: ParseTimeZoneOffsetString ( ): an integer</h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>반환 값은 _offsetString_이 |UTCOffset|이 제시하는 문법을 준수하는지 나타냅니다.</dd>
+            <dd>파싱된 UTC 오프셋 문자열을 나노초 수로 표현한 UTC 오프셋으로 변환합니다.</dd>
           </dl>
-          <emu-alg>
-            1. _parseResult_를 ParseText(_offsetString_, |UTCOffset|)로 둡니다.
-            1. _parseResult_가 오류의 List이면 *false*를 반환합니다.
-            1. *true*를 반환합니다.
-          </emu-alg>
-        </emu-clause>
 
-        <emu-clause id="sec-parsetimezoneoffsetstring" type="abstract operation">
-          <h1>
-            ParseTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): an integer
-          </h1>
-          <dl class="header">
-            <dt>description</dt>
-            <dd>반환 값은 String _offsetString_에 대응하는 UTC 오프셋을 나노초 수로 나타낸 것입니다.</dd>
-          </dl>
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour
+          </emu-grammar>
           <emu-alg>
-            1. _parseResult_를 ParseText(_offsetString_, |UTCOffset|)로 둡니다.
-            1. 단언: _parseResult_는 오류의 List가 아닙니다.
-            1. 단언: _parseResult_에는 |ASCIISign| Parse Node가 포함되어 있습니다.
-            1. _parsedSign_을 _parseResult_ 안에 포함된 |ASCIISign| Parse Node와 일치하는 소스 텍스트로 둡니다.
-            1. _parsedSign_이 단일 코드 포인트 U+002D (HYPHEN-MINUS)이면, 다음을 수행합니다.
-              1. _sign_을 -1로 둡니다.
-            1. 그렇지 않으면,
-              1. _sign_을 1로 둡니다.
-            1. 참고: 아래의 StringToNumber 적용은 파싱된 각 값이 충분히 짧은 십진수 문자열임이 보장되므로 정밀도를 잃지 않습니다.
-            1. 단언: _parseResult_에는 |Hour| Parse Node가 포함되어 있습니다.
-            1. _parsedHours_를 _parseResult_ 안에 포함된 |Hour| Parse Node와 일치하는 소스 텍스트로 둡니다.
-            1. _hours_를 ℝ(StringToNumber(CodePointsToString(_parsedHours_)))로 둡니다.
-            1. _parseResult_에 |MinuteSecond| Parse Node가 포함되어 있지 않으면, 다음을 수행합니다.
-              1. _minutes_를 0으로 둡니다.
-            1. 그렇지 않으면,
-              1. _parsedMinutes_를 _parseResult_ 안에 포함된 첫 번째 |MinuteSecond| Parse Node와 일치하는 소스 텍스트로 둡니다.
-              1. _minutes_를 ℝ(StringToNumber(CodePointsToString(_parsedMinutes_)))로 둡니다.
-            1. _parseResult_에 두 개의 |MinuteSecond| Parse Node가 포함되어 있지 않으면, 다음을 수행합니다.
-              1. _seconds_를 0으로 둡니다.
-            1. 그렇지 않으면,
-              1. _parsedSeconds_를 _parseResult_ 안에 포함된 두 번째 |MinuteSecond| Parse Node와 일치하는 소스 텍스트로 둡니다.
-              1. _seconds_를 ℝ(StringToNumber(CodePointsToString(_parsedSeconds_)))로 둡니다.
-            1. _parseResult_에 |TemporalDecimalFraction| Parse Node가 포함되어 있지 않으면, 다음을 수행합니다.
-              1. _nanoseconds_를 0으로 둡니다.
-            1. 그렇지 않으면,
-              1. _parsedFraction_을 _parseResult_ 안에 포함된 |TemporalDecimalFraction| Parse Node와 일치하는 소스 텍스트로 둡니다.
-              1. _fraction_을 CodePointsToString(_parsedFraction_)과 *"000000000"*의 문자열 연결로 둡니다.
-              1. _nanosecondsString_을 _fraction_의 인덱스 1부터 10까지의 부분 문자열로 둡니다.
-              1. _nanoseconds_를 ℝ(StringToNumber(_nanosecondsString_))로 둡니다.
-            1. _sign_ × (((_hours_ × MinutesPerHour + _minutes_) × SecondsPerMinute + _seconds_) × NanosecondsPerSecond + _nanoseconds_)를 반환합니다.
+            1. _hoursString_를 CodePointsToString(|Hour|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _hours_를 ! SnapToInteger(_hoursString_, ~reject~)로 설정합니다.
+            1. _offsetNanoseconds_를 _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond로 설정합니다.
+            1. CodePointsToString(|ASCIISign|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)가 *"-"*이면, -_offsetNanoseconds_를 반환합니다.
+            1. _offsetNanoseconds_를 반환합니다.
+          </emu-alg>
+
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour HourSubcomponents
+          </emu-grammar>
+          <emu-alg>
+            1. _hoursString_를 CodePointsToString(|Hour|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _hours_를 ! SnapToInteger(_hoursString_, ~reject~)로 설정합니다.
+            1. _hoursOffsetNanoseconds_를 |HourSubcomponents|의 ParseTimeZoneOffsetString로 설정합니다.
+            1. _subHourOffsetNanoseconds_를 _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond로 설정합니다.
+            1. _offsetNanoseconds_를 _hoursOffsetNanoseconds_ + _subHourOffsetNanoseconds_로 설정합니다.
+            1. CodePointsToString(|ASCIISign|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)가 *"-"*이면, 
+              1. _offsetNanoseconds_를 -_offsetNanoseconds_로 설정합니다.
+            1. _offsetNanoseconds_를 반환합니다.
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond
+          </emu-grammar>
+          <emu-alg>
+            1. _minutesString_를 CodePointsToString(|MinuteSecond|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _minutes_를 ! SnapToInteger(_minutesString_, ~reject~)로 설정합니다.
+            1. _minutes_ × SecondsPerMinute × NanosecondsPerSecond를 반환합니다.
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond TimeSeparator MinuteSecond TemporalDecimalFraction?
+          </emu-grammar>
+          <emu-alg>
+            1. _minutesString_를 CodePointsToString(첫 번째 |MinuteSecond|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _minutes_를 ! SnapToInteger(_minutesString_, ~reject~)로 설정합니다.
+            1. _secondsString_를 CodePointsToString(두 번째 |MinuteSecond|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _seconds_를 ! SnapToInteger(_secondsString_, ~reject~)로 설정합니다.
+            1. _wholeSeconds_를 _minutes_ × SecondsPerMinute + _seconds_로 설정합니다.
+            1. |TemporalDecimalFraction|이 없으면,
+              1. _wholeSeconds_ × NanosecondsPerSecond를 반환합니다.
+            1. _fraction_를 CodePointsToString(|TemporalDecimalFraction|가 <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">일치시킨 소스 텍스트</emu-xref>)로 설정합니다.
+            1. _fractionDigits_를 _fraction_과 *"00000000"*의 문자열 연결로 설정합니다.
+            1. _nanosecondsString_를 _fractionDigits_의 1부터 10까지의 부분 문자열로 설정합니다.
+            1. _nanoseconds_를 ! SnapToInteger(_nanosecondsString_, ~reject~)로 설정합니다.
+            1. _wholeSeconds_ × NanosecondsPerSecond + _nanoseconds_를 반환합니다.
           </emu-alg>
         </emu-clause>
       </emu-clause>
@@ -35765,8 +35770,9 @@ THH:mm:ss.sss
           </dl>
           <emu-alg>
             1. _systemTimeZoneIdentifier_를 SystemTimeZoneIdentifier()로 둡니다.
-            1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_)이 *true*이면, 다음을 수행합니다.
-              1. _offsetNanoseconds_를 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)으로 둡니다.
+            1. _parseResult_를 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)로 설정합니다.
+            1. _parseResult_가 파스 노드이면,
+              1. _offsetNanoseconds_를 _parseResult_의 ParseTimeZoneOffsetString로 설정합니다.
             1. 그렇지 않으면,
               1. _offsetNanoseconds_를 GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond)로 둡니다.
             1. _offsetMilliseconds_를 truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond)로 둡니다.
@@ -54663,7 +54669,7 @@ THH:mm:ss.sss
 
     <emu-annex id="sec-variablestatements-in-catch-blocks">
       <h1>Catch 블록의 VariableStatement</h1>
-      <p>이 기능에서 |Catch| 절의 |Block|은 |CatchParameter|에서도 바인딩되는 이름을 바인딩하는 `var` 선언을 포함할 수 있습니다. 이는 <emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref>의 <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar>에 대한 early error 규칙을 수정하여 달성됩니다.</p>
+      <p>이 기능에서는 |CatchParameter|가 |BindingIdentifier|인 |Catch| 절의 |Block|에 해당 |CatchParameter|와 같은 이름을 바인딩하는 `var` 선언이 포함될 수 있습니다. 이는 <emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref>의 <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar>에 대한 early error 규칙을 수정하여 달성됩니다.</p>
       <emu-note>
         <p>런타임에서 그러한 바인딩은 VariableDeclarationEnvironment에 인스턴스화됩니다. 동일한 이름의 |CatchParameter|가 도입한 바인딩을 가리지 않으므로 그러한 `var` 선언의 |Initializer|는 `var` 바인딩이 아니라 대응하는 catch 매개변수에 할당합니다.</p>
       </emu-note>

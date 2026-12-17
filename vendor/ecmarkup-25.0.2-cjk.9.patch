@@ -1,0 +1,324 @@
+--- a/lib/Spec.js
++++ b/lib/Spec.js
+@@ -1417,7 +1417,9 @@
+                 // this should only happen if it failed to parse/emit, which we'll have already warned for
+                 continue;
+             }
+-            for (const [name, { rhses }] of this.getProductions(grammarEle)) {
++            const source = grammarEle.grammarSource;
++            for (const [name, { rhses: rhsesWithoutSource }] of this.getProductions(grammarEle)) {
++                const rhses = rhsesWithoutSource.map(r => ({ ...r, source }));
+                 if (mainProductions.has(name)) {
+                     mainProductions.set(name, mainProductions.get(name).concat(rhses));
+                 }
+@@ -1463,6 +1465,9 @@
+                 continue;
+             }
+             const sdoName = nameMatch[1];
++            // definition RHS -> expanded form of that RHS -> where this SDO's definition for that form is
++            // overlaps between different clauses for the same SDO aren't tracked, but those get a "multiple clauses" warning anyway
++            const sdoCoverage = new Map();
+             for (const grammarEle of sdo.children) {
+                 if (grammarEle.tagName !== 'EMU-GRAMMAR') {
+                     continue;
+@@ -1493,7 +1498,9 @@
+                     }
+                     const mainRhses = mainProductions.get(name);
+                     for (const { rhs, rhsEle } of rhses) {
+-                        const matches = mainRhses.filter(p => (0, utils_1.rhsMatches)(rhs, p.rhs));
++                        const matches = mainRhses
++                            .map(p => ({ ...p, covered: (0, utils_1.getMatchingRhsExpansionKeys)(rhs, p.rhs) }))
++                            .filter(p => p.covered.length > 0);
+                         if (matches.length === 0) {
+                             const { line, column } = (0, utils_1.getLocationInGrammarFile)(grammarEle.grammarSource, rhs.pos);
+                             this.warn({
+@@ -1506,42 +1513,61 @@
+                             });
+                             continue;
+                         }
+-                        if (matches.length > 1) {
+-                            const { line, column } = (0, utils_1.getLocationInGrammarFile)(grammarEle.grammarSource, rhs.pos);
+-                            this.warn({
+-                                type: 'contents',
+-                                node: grammarEle,
+-                                nodeRelativeLine: line,
+-                                nodeRelativeColumn: column,
+-                                ruleId: 'grammar-shape',
+-                                message: `found multiple definitions for rhs ${JSON.stringify(rhsEle.textContent)}`,
+-                            });
+-                            continue;
+-                        }
+-                        const match = matches[0].rhsEle;
+-                        if (match.id === '') {
+-                            match.id = 'prod-' + sha(`${name} : ${match.textContent}`);
+-                        }
+-                        const mainId = match.id;
+                         if (rhsEle.id === '') {
+                             rhsEle.id = 'prod-' + sha(`[${sdoName}] ${name} ${rhsEle.textContent}`);
+                         }
+-                        if (!{}.hasOwnProperty.call(sdoMap, mainId)) {
+-                            sdoMap[mainId] = Object.create(null);
+-                        }
+-                        const sdosForThisId = sdoMap[mainId];
+-                        if (!{}.hasOwnProperty.call(sdosForThisId, sdoName)) {
+-                            sdosForThisId[sdoName] = { clause, ids: [] };
++                        // An RHS may match multiple RHSes in the definition, e.g. if they differ only in parameters
++                        // which the SDO does not specify. In that case the SDO applies to all of them,
++                        // just as an SDO which omits parameters applies to every expansion of a parameterized production.
++                        // Each warning is only reported once per SDO RHS, even if it applies to several of the matches.
++                        let warnedOverlap = false;
++                        let warnedMultipleClauses = false;
++                        for (const { rhs: mainRhs, rhsEle: match, source: mainSource, covered } of matches) {
++                            if (!sdoCoverage.has(mainRhs)) {
++                                sdoCoverage.set(mainRhs, new Map());
++                            }
++                            const alreadyCovered = sdoCoverage.get(mainRhs);
++                            const earlier = covered.find(k => alreadyCovered.has(k));
++                            if (earlier !== undefined && !warnedOverlap) {
++                                warnedOverlap = true;
++                                const { grammarEle: earlierEle, pos: earlierPos } = alreadyCovered.get(earlier);
++                                const { line, column } = (0, utils_1.getLocationInGrammarFile)(grammarEle.grammarSource, rhs.pos);
++                                this.warn({
++                                    type: 'contents',
++                                    node: grammarEle,
++                                    nodeRelativeLine: line,
++                                    nodeRelativeColumn: column,
++                                    ruleId: 'grammar-shape',
++                                    message: `rhs ${JSON.stringify(rhs.getText(grammarEle.grammarSource).trim())} overlaps with an earlier definition of ${sdoName} for ${name} rhs ${JSON.stringify(mainRhs.getText(mainSource).trim())} (on ${this.describeGrammarLocation(earlierEle, earlierPos, grammarEle)})`,
++                                });
++                            }
++                            for (const k of covered) {
++                                if (!alreadyCovered.has(k)) {
++                                    alreadyCovered.set(k, { grammarEle: grammarEle, pos: rhs.pos });
++                                }
++                            }
++                            if (match.id === '') {
++                                match.id = 'prod-' + sha(`${name} : ${match.textContent}`);
++                            }
++                            const mainId = match.id;
++                            if (!{}.hasOwnProperty.call(sdoMap, mainId)) {
++                                sdoMap[mainId] = Object.create(null);
++                            }
++                            const sdosForThisId = sdoMap[mainId];
++                            if (!{}.hasOwnProperty.call(sdosForThisId, sdoName)) {
++                                sdosForThisId[sdoName] = { clause, ids: [] };
++                            }
++                            else if (sdosForThisId[sdoName].clause !== clause && !warnedMultipleClauses) {
++                                warnedMultipleClauses = true;
++                                this.warn({
++                                    type: 'node',
++                                    node: grammarEle,
++                                    ruleId: 'grammar-shape',
++                                    message: `SDO ${sdoName} found in multiple clauses`,
++                                });
++                            }
++                            sdosForThisId[sdoName].ids.push(rhsEle.id);
+                         }
+-                        else if (sdosForThisId[sdoName].clause !== clause) {
+-                            this.warn({
+-                                type: 'node',
+-                                node: grammarEle,
+-                                ruleId: 'grammar-shape',
+-                                message: `SDO ${sdoName} found in multiple clauses`,
+-                            });
+-                        }
+-                        sdosForThisId[sdoName].ids.push(rhsEle.id);
+                     }
+                 }
+             }
+@@ -1549,6 +1575,20 @@
+         const json = JSON.stringify(sdoMap);
+         return `let sdoMap = JSON.parse(\`${json.replace(/[\\`$]/g, '\\$&')}\`);`;
+     }
++    // gives a human-readable absolute location for a position within an emu-grammar
++    // the file is only mentioned if it differs from that of `relativeTo`
++    describeGrammarLocation(grammarEle, pos, relativeTo) {
++        var _a, _b;
++        const { line: relativeLine } = (0, utils_1.getLocationInGrammarFile)(grammarEle.grammarSource, pos);
++        const loc = this.locate(grammarEle);
++        if (!loc) {
++            return 'unknown location';
++        }
++        // this mirrors the computation for `contents` warnings in wrapWarn
++        const line = loc.startTag.endLine + relativeLine - 1;
++        const sameFile = loc.file === ((_a = this.locate(relativeTo)) === null || _a === void 0 ? void 0 : _a.file);
++        return `line ${line}${sameFile ? '' : ` of ${path.relative(process.cwd(), (_b = loc.file) !== null && _b !== void 0 ? _b : this.rootPath)}`}`;
++    }
+     getProductions(grammarEle) {
+         // unfortunately we need both the element and the grammarkdown node
+         // there is no immediate association between them
+--- a/lib/lint/utils.js
++++ b/lib/lint/utils.js
+@@ -2,6 +2,7 @@
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.getProductions = getProductions;
+ exports.rhsMatches = rhsMatches;
++exports.getMatchingRhsExpansionKeys = getMatchingRhsExpansionKeys;
+ exports.getLocationInGrammarFile = getLocationInGrammarFile;
+ exports.collectNonterminalsFromGrammar = collectNonterminalsFromGrammar;
+ exports.collectNonterminalsFromEmd = collectNonterminalsFromEmd;
+@@ -36,57 +37,72 @@
+             throw new Error('unknown production body type ' + body.constructor.name);
+     }
+ }
+-// these "matches" functions are not symmetric:
+-// the first parameter is permitted to omit flags and _opt nodes present on the second, but not conversely
+ function rhsMatches(a, b) {
+-    if (a.kind !== b.kind) {
+-        return false;
+-    }
+-    switch (a.kind) {
+-        case grammarkdown_1.SyntaxKind.RightHandSide: {
+-            const aHead = a.head;
+-            const bHead = b.head;
+-            if (aHead === undefined || bHead === undefined) {
+-                throw new Error('RHS must have content');
+-            }
+-            if (aHead.symbol.kind === grammarkdown_1.SyntaxKind.EmptyAssertion) {
+-                if (aHead.next !== undefined) {
+-                    throw new Error('empty assertions should not have other content');
+-                }
+-                return bHead.symbol.kind === grammarkdown_1.SyntaxKind.EmptyAssertion || canBeEmpty(bHead);
+-            }
+-            return symbolSpanMatches(aHead, bHead);
++    return getMatchingRhsExpansionKeys(a, b).length > 0;
++}
++// Return one opaque key for each expansion of the definition RHS that the
++// reference RHS matches. For example, A C? matches the A and A C expansions
++// of A B? C?. Compare keys only within the same definition RHS. Two pieces
++// of an SDO overlap if they share a key for that RHS.
++function getMatchingRhsExpansionKeys(reference, definition) {
++    if (reference.kind === grammarkdown_1.SyntaxKind.OneOfList && definition.kind === grammarkdown_1.SyntaxKind.OneOfList) {
++        if (reference.terminals === undefined || definition.terminals === undefined) {
++            throw new Error('OneOfList must have terminals');
++        }
++        const terminals = new Set(definition.terminals.map(t => t.text));
++        const keys = reference.terminals.map(t => t.text);
++        return keys.every(t => terminals.has(t)) ? keys : [];
++    }
++    if (reference.kind !== grammarkdown_1.SyntaxKind.RightHandSide || definition.kind !== grammarkdown_1.SyntaxKind.RightHandSide) {
++        return [];
++    }
++    if (reference.head === undefined || definition.head === undefined) {
++        throw new Error('RHS must have content');
++    }
++    if (reference.head.symbol.kind === grammarkdown_1.SyntaxKind.EmptyAssertion && reference.head.next) {
++        throw new Error('empty assertions should not have other content');
++    }
++    const referenceForms = expandOptionals(reference.head);
++    const definitionForms = expandOptionals(definition.head);
++    // The first expansion includes every symbol written in the reference.
++    // Require that form to match so that A B? cannot match a definition of just A.
++    if (!definitionForms.some(def => expansionMatches(referenceForms[0], def))) {
++        return [];
++    }
++    return definitionForms.flatMap((def, index) => referenceForms.some(ref => expansionMatches(ref, def)) ? [String(index)] : []);
++}
++// Returns every form obtained by including or omitting each optional symbol.
++// The first form always includes every optional symbol; getMatchingRhsExpansionKeys relies on this.
++function expandOptionals(head) {
++    let forms = [[]];
++    for (let span = head; span; span = span.next) {
++        const { symbol } = span;
++        if (symbol.kind === grammarkdown_1.SyntaxKind.EmptyAssertion) {
++            continue;
++        }
++        if ('questionToken' in symbol && symbol.questionToken !== undefined) {
++            forms = forms.flatMap(form => [[...form, symbol], form]);
++        }
++        else {
++            forms = forms.map(form => [...form, symbol]);
+         }
+-        case grammarkdown_1.SyntaxKind.OneOfList:
+-            return oneOfListMatches(a, b);
+-        default:
+-            // @ts-expect-error: Callers might pass other kinds of nodes.
+-            throw new Error('unknown rhs type ' + a.constructor.name);
+     }
++    return forms;
+ }
+-function symbolSpanMatches(a, b) {
+-    if (a === undefined) {
+-        return canBeEmpty(b);
+-    }
+-    if (a !== undefined && b !== undefined && symbolMatches(a.symbol, b.symbol)) {
+-        return symbolSpanMatches(a.next, b.next);
+-    }
+-    // sometimes when there is an optional terminal or nonterminal we give distinct implementations for each case, rather than one implementation which represents both
+-    // which means both `a b c` and `a c` must match `a b? c`
+-    // TODO reconsider whether ECMA-262 should have these
+-    if (b !== undefined && canSkipSymbol(b.symbol)) {
+-        return symbolSpanMatches(a, b.next);
++// A reference may omit assertions in the definition.
++function expansionMatches(reference, definition) {
++    let i = 0;
++    for (const symbol of definition) {
++        if (i < reference.length && symbolMatches(reference[i], symbol)) {
++            ++i;
++        }
++        else if (symbol.kind !== grammarkdown_1.SyntaxKind.NoSymbolHereAssertion &&
++            symbol.kind !== grammarkdown_1.SyntaxKind.LookaheadAssertion &&
++            symbol.kind !== grammarkdown_1.SyntaxKind.ProseAssertion) {
++            return false;
++        }
+     }
+-    return false;
+-}
+-function canBeEmpty(b) {
+-    return b === undefined || (canSkipSymbol(b.symbol) && canBeEmpty(b.next));
+-}
+-function canSkipSymbol(a) {
+-    return (a.kind === grammarkdown_1.SyntaxKind.NoSymbolHereAssertion ||
+-        a.kind === grammarkdown_1.SyntaxKind.LookaheadAssertion ||
+-        a.kind === grammarkdown_1.SyntaxKind.ProseAssertion ||
+-        a.questionToken !== undefined);
++    return i === reference.length;
+ }
+ function symbolMatches(a, b) {
+     if (a.kind !== b.kind) {
+@@ -141,13 +157,6 @@
+             return ae.operatorToken.kind === be.operatorToken.kind && ae.name.text === be.name.text;
+         }));
+ }
+-function oneOfListMatches(a, b) {
+-    if (a.terminals === undefined || b.terminals === undefined) {
+-        throw new Error('OneOfList must have terminals');
+-    }
+-    // The terminals in a must be a subset of the terminals in b.
+-    return a.terminals.every(ae => b.terminals.find(be => ae.text === be.text));
+-}
+ // this is only for use with single-file grammars
+ function getLocationInGrammarFile(file, pos) {
+     const posWithoutWhitespace = (0, grammarkdown_1.skipTrivia)(file.text, pos, file.text.length);
+@@ -203,4 +212,3 @@
+     });
+     return results;
+ }
+-//# sourceMappingURL=utils.js.map
+\ No newline at end of file
+--- a/lib/lint/utils.d.ts
++++ b/lib/lint/utils.d.ts
+@@ -5,6 +5,7 @@
+     rhses: (RightHandSide | OneOfList)[];
+ }>;
+ export declare function rhsMatches(a: RightHandSide | OneOfList, b: RightHandSide | OneOfList): boolean;
++export declare function getMatchingRhsExpansionKeys(reference: RightHandSide | OneOfList, definition: RightHandSide | OneOfList): string[];
+ export declare function getLocationInGrammarFile(file: SourceFile, pos: number): {
+     line: number;
+     column: number;
+@@ -23,4 +24,3 @@
+         column: number;
+     };
+ }[];
+-//# sourceMappingURL=utils.d.ts.map
+\ No newline at end of file
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "ecmarkup",
+-  "version": "25.0.2-cjk.8",
++  "version": "25.0.2-cjk.9",
+   "description": "Custom element definitions and core utilities for markup that specifies ECMAScript and related technologies.",
+   "main": "lib/ecmarkup.js",
+   "typings": "lib/ecmarkup.d.ts",

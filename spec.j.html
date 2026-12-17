@@ -25079,7 +25079,7 @@
         1. ~empty~ を返す。
       </emu-alg>
       <emu-note>
-        <p>早期エラー規則により、*"constructor"* という名前のメソッド定義は1つだけであり、それがアクセサープロパティまたはジェネレーター定義ではないことが保証されます。</p>
+        <p>早期エラー規則により、*"constructor"* という名前の非静的メソッド定義は高々 1 つであり、存在する場合は通常の<emu-xref href="#function-object">関数</emu-xref>であって、たとえばアクセサーやジェネレーターではない。</p>
       </emu-note>
     </emu-clause>
 
@@ -32721,7 +32721,7 @@
       <emu-clause id="sec-number.issafeinteger" type="built-in function">
         <h1>Number.isSafeInteger ( _number_ )</h1>
         <emu-note>
-          <p>整数 _n_ が「<dfn id="safe-integer">安全な整数</dfn>」であるのは、_n_ に対する Number 値が他のいかなる整数に対する Number 値でもない場合に限る。</p>
+          <p>整数 _n_ が「<dfn id="safe-integer">安全な整数</dfn>」であるのは、_n_ の絶対値が 2<sup>53</sup> - 1 以下の場合に限る。安全な<emu-xref href="#integer">整数</emu-xref>の <emu-xref href="#number-value-for">Number 値</emu-xref>は、他のどの<emu-xref href="#integer">整数</emu-xref>の <emu-xref href="#number-value-for">Number 値</emu-xref>とも異なる。</p>
         </emu-note>
         <p>この関数は、呼び出されたときに次の手順を実行する。</p>
         <emu-alg>
@@ -32734,7 +32734,7 @@
       <emu-clause id="sec-number.max_safe_integer">
         <h1>Number.MAX_SAFE_INTEGER</h1>
         <emu-note>
-          <p>IEEE 754-2019 の精度制限によって必要となる丸め動作により、`Number.MAX_SAFE_INTEGER` より大きいすべての整数に対する Number 値は、少なくとも 1 つの別の整数と共有される。したがって、そのような絶対値の大きい整数は<emu-xref href="#safe-integer">安全</emu-xref>ではなく、Number 値として正確に表現できることも、互いに区別できることさえも保証されない。たとえば、`9007199254740992` と `9007199254740993` はどちらも Number 値 *9007199254740992*<sub>𝔽</sub> に評価される。</p>
+          <p>IEEE 754-2019 の精度制限に伴う丸めにより、`Number.MAX_SAFE_INTEGER` より大きい<emu-xref href="#integer">整数</emu-xref>の <emu-xref href="#number-value-for">Number 値</emu-xref>は他の整数と同じになることがある。したがって、そのような絶対値の大きい整数は<emu-xref href="#safe-integer">安全</emu-xref>ではなく、Number 値として正確に表現できることも、互いに区別できることさえも保証されない。たとえば、`9007199254740992` と `9007199254740993` はどちらも Number 値 *9007199254740992*<sub>𝔽</sub> に評価される。</p>
         </emu-note>
         <p>`Number.MAX_SAFE_INTEGER` の値は *9007199254740991*<sub>𝔽</sub>（𝔽(2<sup>53</sup> - 1)）である。</p>
         <p>このプロパティは属性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* } を持つ。</p>
@@ -32749,7 +32749,7 @@
       <emu-clause id="sec-number.min_safe_integer">
         <h1>Number.MIN_SAFE_INTEGER</h1>
         <emu-note>
-          <p>IEEE 754-2019 の精度制限によって必要となる丸め動作により、`Number.MIN_SAFE_INTEGER` より小さいすべての整数に対する Number 値は、少なくとも 1 つの別の整数と共有される。したがって、そのような絶対値の大きい整数は<emu-xref href="#safe-integer">安全</emu-xref>ではなく、Number 値として正確に表現できることも、互いに区別できることさえも保証されない。たとえば、`-9007199254740992` と `-9007199254740993` はどちらも Number 値 *-9007199254740992*<sub>𝔽</sub> に評価される。</p>
+          <p>IEEE 754-2019 の精度制限に伴う丸めにより、`Number.MIN_SAFE_INTEGER` より小さい<emu-xref href="#integer">整数</emu-xref>の <emu-xref href="#number-value-for">Number 値</emu-xref>は他の整数と同じになることがある。したがって、そのような絶対値の大きい整数は<emu-xref href="#safe-integer">安全</emu-xref>ではなく、Number 値として正確に表現できることも、互いに区別できることさえも保証されない。たとえば、`-9007199254740992` と `-9007199254740993` はどちらも Number 値 *-9007199254740992*<sub>𝔽</sub> に評価される。</p>
         </emu-note>
         <p>`Number.MIN_SAFE_INTEGER` の値は *-9007199254740991*<sub>𝔽</sub>（𝔽(-(2<sup>53</sup> - 1))）である。</p>
         <p>このプロパティは属性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* } を持つ。</p>
@@ -34158,7 +34158,7 @@
 
         <p>
           ECMAScript のタイムゾーンは<dfn variants="time zone identifier">タイムゾーン識別子</dfn>によって表されます。これは、0x0000 から 0x007F までの閉区間内のコード単位だけで構成される String です。
-          ECMAScript 実装がサポートするタイムゾーンは、AvailableNamedTimeZoneIdentifiers によって返される Time Zone Identifier Record の [[Identifier]] フィールドで表される<dfn variants="available named time zone">利用可能な名前付きタイムゾーン</dfn>、または IsTimeZoneOffsetString が *true* を返す String で表される<dfn variants="offset time zone">オフセットタイムゾーン</dfn>である場合があります。
+          ECMAScript 実装がサポートするタイムゾーンは、AvailableNamedTimeZoneIdentifiers によって返される Time Zone Identifier Record の [[Identifier]] フィールドで表される<dfn variants="available named time zone">利用可能な名前付きタイムゾーン</dfn>、または ParseText(_s_, |UTCOffset|) が<emu-xref href="#sec-parsing">構文解析ノード</emu-xref>を返す String _s_ で表される<dfn variants="offset time zone">オフセットタイムゾーン</dfn>である場合があります。
         </p>
         <p>
           <dfn variants="primary time zone identifiers">プライマリタイムゾーン識別子</dfn>は、利用可能な名前付きタイムゾーンの優先識別子です。
@@ -34303,7 +34303,7 @@
         <dl class="header">
           <dt>description</dt>
           <dd>
-            ホスト環境の現在のタイムゾーンを表す String を返します。これは、IsTimeZoneOffsetString が *true* を返す UTC オフセットを表す String、またはプライマリタイムゾーン識別子のいずれかです。
+            ホスト環境の現在のタイムゾーンを表す String を返す。これは、ParseText(_s_, |UTCOffset|) が<emu-xref href="#sec-parsing">構文解析ノード</emu-xref>を返す String _s_ か、プライマリタイムゾーン識別子である。
           </dd>
         </dl>
 
@@ -34337,8 +34337,9 @@
         </dl>
         <emu-alg>
           1. _systemTimeZoneIdentifier_ を SystemTimeZoneIdentifier() とする。
-          1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) が *true* である場合、
-            1. _offsetNanoseconds_ を ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_) とする。
+          1. _parseResult_ を ParseText(_systemTimeZoneIdentifier_, |UTCOffset|) とする。
+          1. _parseResult_ が<emu-xref href="#sec-parsing">構文解析ノード</emu-xref>の場合、
+            1. _offsetNanoseconds_ を _parseResult_ の ParseTimeZoneOffsetString とする。
           1. そうでない場合、
             1. _offsetNanoseconds_ を GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond) とする。
           1. _offsetMilliseconds_ を truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond) とする。
@@ -34372,8 +34373,9 @@
         <emu-alg>
           1. _t_ が有限 Number でない場合、*NaN* を返す。
           1. _systemTimeZoneIdentifier_ を SystemTimeZoneIdentifier() とする。
-          1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) が *true* である場合、
-            1. _offsetNanoseconds_ を ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_) とする。
+          1. _parseResult_ を ParseText(_systemTimeZoneIdentifier_, |UTCOffset|) とする。
+          1. _parseResult_ が<emu-xref href="#sec-parsing">構文解析ノード</emu-xref>の場合、
+            1. _offsetNanoseconds_ を _parseResult_ の ParseTimeZoneOffsetString とする。
           1. そうでない場合、
             1. _possibleInstants_ を GetNamedTimeZoneEpochNanoseconds(_systemTimeZoneIdentifier_, YearFromTime(_t_), MonthFromTime(_t_) + 1, DateFromTime(_t_), HourFromTime(_t_), MinuteFromTime(_t_), SecondFromTime(_t_), MillisecondFromTime(_t_), 0, 0) とする。
             1. 注記: 次の手順は、_t_ が負のタイムゾーン遷移（たとえば、夏時間が終了する場合や、タイムゾーン規則の変更によってタイムゾーンオフセットが減少する場合）で複数回繰り返されるローカル時刻、または正のタイムゾーン遷移（たとえば、夏時間が開始する場合や、タイムゾーン規則の変更によってタイムゾーンオフセットが増加する場合）で飛ばされるローカル時刻を表す場合に、遷移前のタイムゾーンオフセットを使用して _t_ が解釈されることを保証する。
@@ -34737,64 +34739,67 @@ THH:mm:ss.sss
             `.` `,`
         </emu-grammar>
 
-        <emu-clause id="sec-istimezoneoffsetstring" type="abstract operation">
-          <h1>
-            IsTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): a Boolean
-          </h1>
+        <emu-clause id="sec-runtime-semantics-parsetimezoneoffsetstring" oldids="sec-parsetimezoneoffsetstring sec-istimezoneoffsetstring" type="sdo">
+          <h1>Runtime Semantics: ParseTimeZoneOffsetString ( ): an integer</h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>戻り値は、_offsetString_ が |UTCOffset| によって与えられる文法に適合するかどうかを示します。</dd>
+            <dd>構文解析済みの UTC オフセット文字列を、ナノ秒数で表した UTC オフセットに変換する。</dd>
           </dl>
-          <emu-alg>
-            1. _parseResult_ を ParseText(_offsetString_, |UTCOffset|) とする。
-            1. _parseResult_ がエラーの List である場合、*false* を返す。
-            1. *true* を返す。
-          </emu-alg>
-        </emu-clause>
 
-        <emu-clause id="sec-parsetimezoneoffsetstring" type="abstract operation">
-          <h1>
-            ParseTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): an integer
-          </h1>
-          <dl class="header">
-            <dt>description</dt>
-            <dd>戻り値は String _offsetString_ に対応する UTC オフセットをナノ秒数として表します。</dd>
-          </dl>
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour
+          </emu-grammar>
           <emu-alg>
-            1. _parseResult_ を ParseText(_offsetString_, |UTCOffset|) とする。
-            1. 表明: _parseResult_ はエラーの List ではない。
-            1. 表明: _parseResult_ は |ASCIISign| Parse Node を含む。
-            1. _parsedSign_ を _parseResult_ 内に含まれる |ASCIISign| Parse Node に一致したソーステキストとする。
-            1. _parsedSign_ が単一のコードポイント U+002D (HYPHEN-MINUS) である場合、
-              1. _sign_ を -1 とする。
-            1. そうでない場合、
-              1. _sign_ を 1 とする。
-            1. 注記: 以下の StringToNumber の適用では、構文解析された各値が十分短い10進数字の文字列であることが保証されているため、精度は失われない。
-            1. 表明: _parseResult_ は |Hour| Parse Node を含む。
-            1. _parsedHours_ を _parseResult_ 内に含まれる |Hour| Parse Node に一致したソーステキストとする。
-            1. _hours_ を ℝ(StringToNumber(CodePointsToString(_parsedHours_))) とする。
-            1. _parseResult_ が |MinuteSecond| Parse Node を含まない場合、
-              1. _minutes_ を 0 とする。
-            1. そうでない場合、
-              1. _parsedMinutes_ を _parseResult_ 内に含まれる最初の |MinuteSecond| Parse Node に一致したソーステキストとする。
-              1. _minutes_ を ℝ(StringToNumber(CodePointsToString(_parsedMinutes_))) とする。
-            1. _parseResult_ が2つの |MinuteSecond| Parse Node を含まない場合、
-              1. _seconds_ を 0 とする。
-            1. そうでない場合、
-              1. _parsedSeconds_ を _parseResult_ 内に含まれる2番目の |MinuteSecond| Parse Node に一致したソーステキストとする。
-              1. _seconds_ を ℝ(StringToNumber(CodePointsToString(_parsedSeconds_))) とする。
-            1. _parseResult_ が |TemporalDecimalFraction| Parse Node を含まない場合、
-              1. _nanoseconds_ を 0 とする。
-            1. そうでない場合、
-              1. _parsedFraction_ を _parseResult_ 内に含まれる |TemporalDecimalFraction| Parse Node に一致したソーステキストとする。
-              1. _fraction_ を CodePointsToString(_parsedFraction_) と *"000000000"* の文字列連結とする。
-              1. _nanosecondsString_ を _fraction_ の 1 から 10 までの部分文字列とする。
-              1. _nanoseconds_ を ℝ(StringToNumber(_nanosecondsString_)) とする。
-            1. _sign_ × (((_hours_ × MinutesPerHour + _minutes_) × SecondsPerMinute + _seconds_) × NanosecondsPerSecond + _nanoseconds_) を返す。
+            1. _hoursString_ を CodePointsToString(|Hour| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _hours_ を ! SnapToInteger(_hoursString_, ~reject~) とする。
+            1. _offsetNanoseconds_ を _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond とする。
+            1. CodePointsToString(|ASCIISign| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) が *"-"* の場合、-_offsetNanoseconds_ を返す。
+            1. _offsetNanoseconds_ を返す。
+          </emu-alg>
+
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour HourSubcomponents
+          </emu-grammar>
+          <emu-alg>
+            1. _hoursString_ を CodePointsToString(|Hour| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _hours_ を ! SnapToInteger(_hoursString_, ~reject~) とする。
+            1. _hoursOffsetNanoseconds_ を |HourSubcomponents| の ParseTimeZoneOffsetString とする。
+            1. _subHourOffsetNanoseconds_ を _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond とする。
+            1. _offsetNanoseconds_ を _hoursOffsetNanoseconds_ + _subHourOffsetNanoseconds_ とする。
+            1. CodePointsToString(|ASCIISign| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) が *"-"* の場合、
+              1. _offsetNanoseconds_ を -_offsetNanoseconds_ に設定する。
+            1. _offsetNanoseconds_ を返す。
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond
+          </emu-grammar>
+          <emu-alg>
+            1. _minutesString_ を CodePointsToString(|MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _minutes_ を ! SnapToInteger(_minutesString_, ~reject~) とする。
+            1. _minutes_ × SecondsPerMinute × NanosecondsPerSecond を返す。
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond TimeSeparator MinuteSecond TemporalDecimalFraction?
+          </emu-grammar>
+          <emu-alg>
+            1. _minutesString_ を CodePointsToString(最初の |MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _minutes_ を ! SnapToInteger(_minutesString_, ~reject~) とする。
+            1. _secondsString_ を CodePointsToString(2 番目の |MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _seconds_ を ! SnapToInteger(_secondsString_, ~reject~) とする。
+            1. _wholeSeconds_ を _minutes_ × SecondsPerMinute + _seconds_ とする。
+            1. |TemporalDecimalFraction| が存在しない場合、
+              1. _wholeSeconds_ × NanosecondsPerSecond を返す。
+            1. _fraction_ を CodePointsToString(|TemporalDecimalFraction| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">が照合したソーステキスト</emu-xref>) とする。
+            1. _fractionDigits_ を _fraction_ と *"00000000"* の文字列連結 とする。
+            1. _nanosecondsString_ を _fractionDigits_ の 1 から 10 までの部分文字列 とする。
+            1. _nanoseconds_ を ! SnapToInteger(_nanosecondsString_, ~reject~) とする。
+            1. _wholeSeconds_ × NanosecondsPerSecond + _nanoseconds_ を返す。
           </emu-alg>
         </emu-clause>
       </emu-clause>
@@ -35764,8 +35769,9 @@ THH:mm:ss.sss
           </dl>
           <emu-alg>
             1. _systemTimeZoneIdentifier_ を SystemTimeZoneIdentifier() とする。
-            1. IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) が *true* である場合、
-              1. _offsetNanoseconds_ を ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_) とする。
+            1. _parseResult_ を ParseText(_systemTimeZoneIdentifier_, |UTCOffset|) とする。
+            1. _parseResult_ が<emu-xref href="#sec-parsing">構文解析ノード</emu-xref>の場合、
+              1. _offsetNanoseconds_ を _parseResult_ の ParseTimeZoneOffsetString とする。
             1. そうでない場合、
               1. _offsetNanoseconds_ を GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond) とする。
             1. _offsetMilliseconds_ を truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond) とする。
@@ -54662,7 +54668,7 @@ THH:mm:ss.sss
 
     <emu-annex id="sec-variablestatements-in-catch-blocks">
       <h1>Catch ブロック内の VariableStatement</h1>
-      <p>この機能では、|Catch| 節の |Block| は、|CatchParameter| によって束縛される名前と同じ名前を束縛する `var` 宣言を含むことができます。これは、<emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref> の <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar> に対する早期エラー規則を変更することで実現されます。</p>
+      <p>この機能では、|CatchParameter| が |BindingIdentifier| である |Catch| 節の |Block| に、その |CatchParameter| と同じ名前を束縛する `var` 宣言を含めることができる。これは、<emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref> の <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar> に対する早期エラー規則を変更することで実現されます。</p>
       <emu-note>
         <p>実行時、そのような束縛は VariableDeclarationEnvironment 内でインスタンス化されます。それらは |CatchParameter| によって導入された同名の束縛を shadow しないため、そのような `var` 宣言の |Initializer| は `var` 束縛ではなく対応する catch parameter へ代入します。</p>
       </emu-note>

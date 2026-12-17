@@ -25081,7 +25081,7 @@
         1. 返回 ~empty~。
       </emu-alg>
       <emu-note>
-        <p>提前错误规则确保只有一个名为 *"constructor"* 的方法定义，并且它既不是访问器属性，也不是生成器定义。</p>
+        <p>提前错误规则确保名为 *"constructor"* 的非静态方法定义至多有一个；如果存在，它是普通<emu-xref href="#function-object">函数</emu-xref>，例如不能是访问器或生成器。</p>
       </emu-note>
     </emu-clause>
 
@@ -32727,7 +32727,7 @@
       <emu-clause id="sec-number.issafeinteger" type="built-in function">
         <h1>Number.isSafeInteger ( _number_ )</h1>
         <emu-note>
-          <p>当且仅当整数 _n_ 的 Number 值不是任何其他整数的 Number 值时，整数 _n_ 才是“<dfn id="safe-integer">安全整数</dfn>”。</p>
+          <p>当且仅当整数 _n_ 的绝对值至多为 2<sup>53</sup> - 1 时，_n_ 才是“<dfn id="safe-integer">安全整数</dfn>”。安全整数的 Number 值与其他任何整数的 Number 值均不同。</p>
         </emu-note>
         <p>此函数被调用时执行以下步骤：</p>
         <emu-alg>
@@ -32740,7 +32740,7 @@
       <emu-clause id="sec-number.max_safe_integer">
         <h1>Number.MAX_SAFE_INTEGER</h1>
         <emu-note>
-          <p>由于 IEEE 754-2019 的精度限制所必需的舍入行为，每个大于 `Number.MAX_SAFE_INTEGER` 的整数的 Number 值都至少与另一个整数共享。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`9007199254740992` 和 `9007199254740993` 的求值结果都是 Number 值 *9007199254740992*<sub>𝔽</sub>。</p>
+          <p>由于 IEEE 754-2019 精度限制所要求的舍入，大于`Number.MAX_SAFE_INTEGER` 的整数可能与另一个整数具有相同的 Number 值。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`9007199254740992` 和 `9007199254740993` 的求值结果都是 Number 值 *9007199254740992*<sub>𝔽</sub>。</p>
         </emu-note>
         <p>`Number.MAX_SAFE_INTEGER` 的值是 *9007199254740991*<sub>𝔽</sub>（𝔽(2<sup>53</sup> - 1)）。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
@@ -32755,7 +32755,7 @@
       <emu-clause id="sec-number.min_safe_integer">
         <h1>Number.MIN_SAFE_INTEGER</h1>
         <emu-note>
-          <p>由于 IEEE 754-2019 的精度限制所必需的舍入行为，每个小于 `Number.MIN_SAFE_INTEGER` 的整数的 Number 值都至少与另一个整数共享。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`-9007199254740992` 和 `-9007199254740993` 的求值结果都是 Number 值 *-9007199254740992*<sub>𝔽</sub>。</p>
+          <p>由于 IEEE 754-2019 精度限制所要求的舍入，小于`Number.MIN_SAFE_INTEGER` 的整数可能与另一个整数具有相同的 Number 值。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`-9007199254740992` 和 `-9007199254740993` 的求值结果都是 Number 值 *-9007199254740992*<sub>𝔽</sub>。</p>
         </emu-note>
         <p>`Number.MIN_SAFE_INTEGER` 的值是 *-9007199254740991*<sub>𝔽</sub>（𝔽(-(2<sup>53</sup> - 1))）。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
@@ -34164,7 +34164,7 @@
 
         <p>
           ECMAScript 中的时区由<dfn variants="time zone identifier">时区标识符</dfn>表示，它们是完全由从 0x0000 到 0x007F 闭区间中的码元组成的 String。
-          ECMAScript 实现支持的时区可以是<dfn variants="available named time zone">可用命名时区</dfn>，由 AvailableNamedTimeZoneIdentifiers 返回的 Time Zone Identifier Record 的 [[Identifier]] 字段表示；也可以是<dfn variants="offset time zone">偏移时区</dfn>，由使 IsTimeZoneOffsetString 返回 *true* 的 String 表示。
+          ECMAScript 实现支持的时区可以是<dfn variants="available named time zone">可用命名时区</dfn>，由 AvailableNamedTimeZoneIdentifiers 返回的 Time Zone Identifier Record 的 [[Identifier]] 字段表示；也可以是<dfn variants="offset time zone">偏移时区</dfn>，由使 ParseText(_s_, |UTCOffset|) 返回解析节点的 String _s_ 表示。
         </p>
         <p>
           <dfn variants="primary time zone identifiers">主时区标识符</dfn>是可用命名时区的首选标识符。
@@ -34309,7 +34309,7 @@
         <dl class="header">
           <dt>description</dt>
           <dd>
-            它返回表示宿主环境当前时区的 String，该 String 要么表示一个使 IsTimeZoneOffsetString 返回 *true* 的 UTC 偏移，要么是主时区标识符。
+            它返回表示宿主环境当前时区的 String，或为使 ParseText(_s_, |UTCOffset|) 返回解析节点的 String _s_，或为主时区标识符。
           </dd>
         </dl>
 
@@ -34343,8 +34343,9 @@
         </dl>
         <emu-alg>
           1. 令 _systemTimeZoneIdentifier_ 为 SystemTimeZoneIdentifier()。
-          1. 如果 IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) 是 *true*，则
-            1. 令 _offsetNanoseconds_ 为 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)。
+          1. 令 _parseResult_ 为 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)。
+          1. 如果 _parseResult_ 是解析节点，则
+            1. 令 _offsetNanoseconds_ 为 _parseResult_ 的 ParseTimeZoneOffsetString。
           1. 否则，
             1. 令 _offsetNanoseconds_ 为 GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond)。
           1. 令 _offsetMilliseconds_ 为 truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond)。
@@ -34378,8 +34379,9 @@
         <emu-alg>
           1. 如果 _t_ 不是有限 Number，返回 *NaN*。
           1. 令 _systemTimeZoneIdentifier_ 为 SystemTimeZoneIdentifier()。
-          1. 如果 IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) 是 *true*，则
-            1. 令 _offsetNanoseconds_ 为 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)。
+          1. 令 _parseResult_ 为 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)。
+          1. 如果 _parseResult_ 是解析节点，则
+            1. 令 _offsetNanoseconds_ 为 _parseResult_ 的 ParseTimeZoneOffsetString。
           1. 否则，
             1. 令 _possibleInstants_ 为 GetNamedTimeZoneEpochNanoseconds(_systemTimeZoneIdentifier_, YearFromTime(_t_), MonthFromTime(_t_) + 1, DateFromTime(_t_), HourFromTime(_t_), MinuteFromTime(_t_), SecondFromTime(_t_), MillisecondFromTime(_t_), 0, 0)。
             1. 注：以下步骤确保，当 _t_ 表示在负向时区转换时重复多次的本地时间（例如夏令时结束，或因时区规则变更而减小时区偏移），或者表示在正向时区转换时被跳过的本地时间（例如夏令时开始，或因时区规则变更而增大时区偏移）时，使用转换之前的时区偏移来解释 _t_。
@@ -34743,64 +34745,67 @@ THH:mm:ss.sss
             `.` `,`
         </emu-grammar>
 
-        <emu-clause id="sec-istimezoneoffsetstring" type="abstract operation">
-          <h1>
-            IsTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): a Boolean
-          </h1>
+        <emu-clause id="sec-runtime-semantics-parsetimezoneoffsetstring" oldids="sec-parsetimezoneoffsetstring sec-istimezoneoffsetstring" type="sdo">
+          <h1>Runtime Semantics: ParseTimeZoneOffsetString ( ): an integer</h1>
           <dl class="header">
             <dt>description</dt>
-            <dd>返回值表示 _offsetString_ 是否符合 |UTCOffset| 给出的文法。</dd>
+            <dd>它将已解析的 UTC 偏移字符串转换为以纳秒数表示的 UTC 偏移。</dd>
           </dl>
-          <emu-alg>
-            1. 令 _parseResult_ 为 ParseText(_offsetString_, |UTCOffset|)。
-            1. 如果 _parseResult_ 是错误的 List，则返回 *false*。
-            1. 返回 *true*。
-          </emu-alg>
-        </emu-clause>
 
-        <emu-clause id="sec-parsetimezoneoffsetstring" type="abstract operation">
-          <h1>
-            ParseTimeZoneOffsetString (
-              _offsetString_: a String,
-            ): an integer
-          </h1>
-          <dl class="header">
-            <dt>description</dt>
-            <dd>返回值是与 String _offsetString_ 对应的 UTC 偏移，以纳秒数表示。</dd>
-          </dl>
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour
+          </emu-grammar>
           <emu-alg>
-            1. 令 _parseResult_ 为 ParseText(_offsetString_, |UTCOffset|)。
-            1. 断言：_parseResult_ 不是错误的 List。
-            1. 断言：_parseResult_ 包含 |ASCIISign| Parse Node。
-            1. 令 _parsedSign_ 为 _parseResult_ 中包含的 |ASCIISign| Parse Node 所匹配的源文本。
-            1. 如果 _parsedSign_ 是单个码点 U+002D (HYPHEN-MINUS)，则
-              1. 令 _sign_ 为 -1。
-            1. 否则，
-              1. 令 _sign_ 为 1。
-            1. 注：下面对 StringToNumber 的应用不会丢失精度，因为每个解析值都保证是足够短的十进制数字字符串。
-            1. 断言：_parseResult_ 包含 |Hour| Parse Node。
-            1. 令 _parsedHours_ 为 _parseResult_ 中包含的 |Hour| Parse Node 所匹配的源文本。
-            1. 令 _hours_ 为 ℝ(StringToNumber(CodePointsToString(_parsedHours_)))。
-            1. 如果 _parseResult_ 不包含 |MinuteSecond| Parse Node，则
-              1. 令 _minutes_ 为 0。
-            1. 否则，
-              1. 令 _parsedMinutes_ 为 _parseResult_ 中包含的第一个 |MinuteSecond| Parse Node 所匹配的源文本。
-              1. 令 _minutes_ 为 ℝ(StringToNumber(CodePointsToString(_parsedMinutes_)))。
-            1. 如果 _parseResult_ 不包含两个 |MinuteSecond| Parse Node，则
-              1. 令 _seconds_ 为 0。
-            1. 否则，
-              1. 令 _parsedSeconds_ 为 _parseResult_ 中包含的第二个 |MinuteSecond| Parse Node 所匹配的源文本。
-              1. 令 _seconds_ 为 ℝ(StringToNumber(CodePointsToString(_parsedSeconds_)))。
-            1. 如果 _parseResult_ 不包含 |TemporalDecimalFraction| Parse Node，则
-              1. 令 _nanoseconds_ 为 0。
-            1. 否则，
-              1. 令 _parsedFraction_ 为 _parseResult_ 中包含的 |TemporalDecimalFraction| Parse Node 所匹配的源文本。
-              1. 令 _fraction_ 为 CodePointsToString(_parsedFraction_) 和 *"000000000"* 的字符串连接。
-              1. 令 _nanosecondsString_ 为 _fraction_ 从 1 到 10 的子字符串。
-              1. 令 _nanoseconds_ 为 ℝ(StringToNumber(_nanosecondsString_))。
-            1. 返回 _sign_ × (((_hours_ × MinutesPerHour + _minutes_) × SecondsPerMinute + _seconds_) × NanosecondsPerSecond + _nanoseconds_)。
+            1. 令 _hoursString_ 为 CodePointsToString(|Hour| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _hours_ 为 ! SnapToInteger(_hoursString_, ~reject~)。
+            1. 令 _offsetNanoseconds_ 为 _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond。
+            1. 如果 CodePointsToString(|ASCIISign| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>) 为 *"-"*，则返回 -_offsetNanoseconds_。
+            1. 返回 _offsetNanoseconds_。
+          </emu-alg>
+
+          <emu-grammar>
+            UTCOffset :::
+              ASCIISign Hour HourSubcomponents
+          </emu-grammar>
+          <emu-alg>
+            1. 令 _hoursString_ 为 CodePointsToString(|Hour| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _hours_ 为 ! SnapToInteger(_hoursString_, ~reject~)。
+            1. 令 _hoursOffsetNanoseconds_ 为 |HourSubcomponents| 的 ParseTimeZoneOffsetString。
+            1. 令 _subHourOffsetNanoseconds_ 为 _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond。
+            1. 令 _offsetNanoseconds_ 为 _hoursOffsetNanoseconds_ + _subHourOffsetNanoseconds_。
+            1. 如果 CodePointsToString(|ASCIISign| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>) 为 *"-"*，则
+              1. 将 _offsetNanoseconds_ 设为 -_offsetNanoseconds_。
+            1. 返回 _offsetNanoseconds_。
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond
+          </emu-grammar>
+          <emu-alg>
+            1. 令 _minutesString_ 为 CodePointsToString(|MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _minutes_ 为 ! SnapToInteger(_minutesString_, ~reject~)。
+            1. 返回 _minutes_ × SecondsPerMinute × NanosecondsPerSecond。
+          </emu-alg>
+
+          <emu-grammar>
+            HourSubcomponents :::
+              TimeSeparator MinuteSecond TimeSeparator MinuteSecond TemporalDecimalFraction?
+          </emu-grammar>
+          <emu-alg>
+            1. 令 _minutesString_ 为 CodePointsToString(第一个 |MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _minutes_ 为 ! SnapToInteger(_minutesString_, ~reject~)。
+            1. 令 _secondsString_ 为 CodePointsToString(第二个 |MinuteSecond| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _seconds_ 为 ! SnapToInteger(_secondsString_, ~reject~)。
+            1. 令 _wholeSeconds_ 为 _minutes_ × SecondsPerMinute + _seconds_。
+            1. 如果不存在 |TemporalDecimalFraction|，则
+              1. 返回 _wholeSeconds_ × NanosecondsPerSecond。
+            1. 令 _fraction_ 为 CodePointsToString(|TemporalDecimalFraction| <emu-xref href="#sec-algorithm-conventions-syntax-directed-operations">匹配的源文本</emu-xref>)。
+            1. 令 _fractionDigits_ 为 _fraction_ 与 *"00000000"* 的<emu-xref href="#string-concatenation">字符串连接</emu-xref>。
+            1. 令 _nanosecondsString_ 为 _fractionDigits_ 从 1 到 10 的<emu-xref href="#substring">子串</emu-xref>。
+            1. 令 _nanoseconds_ 为 ! SnapToInteger(_nanosecondsString_, ~reject~)。
+            1. 返回 _wholeSeconds_ × NanosecondsPerSecond + _nanoseconds_。
           </emu-alg>
         </emu-clause>
       </emu-clause>
@@ -35770,8 +35775,9 @@ THH:mm:ss.sss
           </dl>
           <emu-alg>
             1. 令 _systemTimeZoneIdentifier_ 为 SystemTimeZoneIdentifier()。
-            1. 如果 IsTimeZoneOffsetString(_systemTimeZoneIdentifier_) 是 *true*，则
-              1. 令 _offsetNanoseconds_ 为 ParseTimeZoneOffsetString(_systemTimeZoneIdentifier_)。
+            1. 令 _parseResult_ 为 ParseText(_systemTimeZoneIdentifier_, |UTCOffset|)。
+            1. 如果 _parseResult_ 是解析节点，则
+              1. 令 _offsetNanoseconds_ 为 _parseResult_ 的 ParseTimeZoneOffsetString。
             1. 否则，
               1. 令 _offsetNanoseconds_ 为 GetNamedTimeZoneOffsetNanoseconds(_systemTimeZoneIdentifier_, ℝ(_tv_) × NanosecondsPerMillisecond)。
             1. 令 _offsetMilliseconds_ 为 truncate(_offsetNanoseconds_ / NanosecondsPerMillisecond)。
@@ -54669,7 +54675,7 @@ THH:mm:ss.sss
 
     <emu-annex id="sec-variablestatements-in-catch-blocks">
       <h1>Catch 块中的 VariableStatement</h1>
-      <p>在此特性中，|Catch| 子句的 |Block| 可以包含 `var` 声明，该声明绑定一个也由 |CatchParameter| 绑定的名称。这通过修改 <emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref> 中 <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar> 的一条提前错误规则来实现。</p>
+      <p>在此特性中，若 |Catch| 子句的 |CatchParameter| 是 |BindingIdentifier|，则其 |Block| 可以包含绑定与该 |CatchParameter| 相同名称的 `var` 声明。这通过修改 <emu-xref href="#sec-try-statement-static-semantics-early-errors"></emu-xref> 中 <emu-grammar>Catch : `catch` `(` CatchParameter `)` Block</emu-grammar> 的一条提前错误规则来实现。</p>
       <emu-note>
         <p>在运行时，此类绑定会在 VariableDeclarationEnvironment 中实例化。它们不会遮蔽由 |CatchParameter| 引入的同名绑定，因此此类 `var` 声明的 |Initializer| 会赋值给对应的 catch 参数，而不是 `var` 绑定。</p>
       </emu-note>
