@@ -1824,12 +1824,12 @@
               1. If _x_ is either *+0*<sub>𝔽</sub> or *-0*<sub>𝔽</sub>, return *NaN*.
               1. If _x_ > *+0*<sub>𝔽</sub>, return _y_.
               1. Return -_y_.
-            1. If _x_ is *-0*<sub>𝔽</sub>, then
-              1. If _y_ is *-0*<sub>𝔽</sub> or _y_ &lt; *-0*<sub>𝔽</sub>, return *+0*<sub>𝔽</sub>.
-              1. Return *-0*<sub>𝔽</sub>.
-            1. If _y_ is *-0*<sub>𝔽</sub>, then
-              1. If _x_ &lt; *-0*<sub>𝔽</sub>, return *+0*<sub>𝔽</sub>.
-              1. Return *-0*<sub>𝔽</sub>.
+            1. If _x_ is either *+0*<sub>𝔽</sub> or *-0*<sub>𝔽</sub>, then
+              1. If _y_ is *-0*<sub>𝔽</sub> or _y_ &lt; *-0*<sub>𝔽</sub>, return -_x_.
+              1. Return _x_.
+            1. If _y_ is either *+0*<sub>𝔽</sub> or *-0*<sub>𝔽</sub>, then
+              1. If _x_ &lt; *-0*<sub>𝔽</sub>, return -_y_.
+              1. Return _y_.
             1. Return 𝔽(ℝ(_x_) × ℝ(_y_)).
           </emu-alg>
           <emu-note>
@@ -29378,7 +29378,7 @@
           <ul>
             <li>It must return a List of Strings, each indicating a supported attribute.</li>
 
-            <li>Each time this operation is called, it must return the same List with the same contents in the same order.</li>
+            <li>Each time this operation is called, it must return a List with the same contents in the same order.</li>
           </ul>
 
           <p>The default implementation of HostGetSupportedImportAttributes is to return a new empty List.</p>
