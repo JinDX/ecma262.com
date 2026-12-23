@@ -7354,7 +7354,7 @@
           1. そうでない場合、
             1. 表明: _kind_ は ~async-dispose~ である。
             1. _needsAwait_ を *true* に設定する。
-            1. 注記: これは、`await using` 宣言の初期化値が *undefined* または *null* のいずれかであった場合だけを示し得る。
+            1. 注記: これは、*undefined* または *null* が `await using` 宣言の初期化値であったか、`AsyncDisposableStack.prototype.use` に渡されたことを示す。
         1. _needsAwait_ が *true* かつ _hasAwaited_ が *false* である場合、
           1. ! Await(*undefined*) を実行する。
         1. 注記: この時点以降、_disposableResourceStack_ が再び使用されることはない。実装では、ガベージコレクションなどによって _disposableResourceStack_ の内容を破棄できる。
@@ -13032,7 +13032,7 @@
         </h1>
         <dl class="header">
           <dt>description</dt>
-          <dd>指定された _extensibility_ と現在のプロパティ _current_ を持つオブジェクトのプロパティとして _propertyDesc_ を適用しても <emu-xref href="#sec-invariants-of-the-essential-internal-methods">不変条件</emu-xref>が維持される場合に限り *true* を返します。そのような適用が可能で、かつ _obj_ が *undefined* でない場合、_propertyKey_ という名前のプロパティに対して適用が実行されます（必要であれば作成されます）。</dd>
+          <dd>拡張可能性 _extensible_ と現在のプロパティ _current_ を持つオブジェクトのプロパティとして _propertyDesc_ を適用しても <emu-xref href="#sec-invariants-of-the-essential-internal-methods">不変条件</emu-xref>が維持される場合に限り *true* を返します。そのような適用が可能で、かつ _obj_ が *undefined* でない場合、_propertyKey_ という名前のプロパティに対して適用が実行されます（必要であれば作成されます）。</dd>
         </dl>
         <emu-alg>
           1. 表明: _propertyKey_ はプロパティキーである。
@@ -36688,6 +36688,25 @@ THH:mm:ss.sss
         </emu-note>
       </emu-clause>
 
+      <emu-clause id="sec-string.prototype.substr" type="built-in function" legacy>
+        <h1>String.prototype.substr ( _start_, _length_ )</h1>
+        <p>このメソッドは、*this* 値を String に変換した結果の<emu-not-ref>substring</emu-not-ref>を、インデックス _start_ から開始し、_length_ code unit 分（または _length_ が *undefined* の場合は String の末尾まで）返します。_start_ が負の場合、_sourceLength_ を String の長さとして <emu-eqn>_sourceLength_ + _start_</emu-eqn> として扱われます。結果は String オブジェクトではなく String 値です。</p>
+        <p>呼び出されたとき、次の手順を実行します。</p>
+        <emu-alg>
+          1. _obj_ を *this* 値とする。
+          1. ? RequireObjectCoercible(_obj_) を実行する。
+          1. _string_ を ? ToString(_obj_) とする。
+          1. _size_ を _string_ の長さとする。
+          1. _intStart_ を ? ToClampedIndex(_start_, _size_) とする。
+          1. _length_ が *undefined* である場合、_intLength_ を _size_ とする。そうでない場合、_intLength_ を ? ToIntegerOrInfinity(_length_) を 0 と _size_ の間に clamp した結果とする。
+          1. _intEnd_ を min(_intStart_ + _intLength_, _size_) とする。
+          1. _string_ の _intStart_ から _intEnd_ までの substring を返す。
+        </emu-alg>
+        <emu-note>
+          <p>このメソッドは意図的に汎用的です。その *this* 値が String オブジェクトであることを要求しません。したがって、メソッドとして使用するために他の種類のオブジェクトへ移すことができます。</p>
+        </emu-note>
+      </emu-clause>
+
       <emu-clause id="sec-string.prototype.substring" type="built-in function">
         <h1>String.prototype.substring ( _start_, _end_ )</h1>
         <p>このメソッドは、このオブジェクトを String に変換した結果の<emu-not-ref>部分文字列</emu-not-ref>を返します。これはインデックス _start_ から始まり、String のインデックス _end_ の直前まで続きます（_end_ が *undefined* の場合は String の末尾まで）。結果は String オブジェクトではなく String 値です。</p>
@@ -54315,25 +54334,6 @@ THH:mm:ss.sss
 
     <emu-annex id="sec-additional-properties-of-the-string.prototype-object">
       <h1>String.prototype オブジェクトの追加プロパティ</h1>
-
-      <emu-annex id="sec-string.prototype.substr" type="built-in function">
-        <h1>String.prototype.substr ( _start_, _length_ )</h1>
-        <p>このメソッドは、*this* 値を String に変換した結果の<emu-not-ref>substring</emu-not-ref>を、インデックス _start_ から開始し、_length_ code unit 分（または _length_ が *undefined* の場合は String の末尾まで）返します。_start_ が負の場合、_sourceLength_ を String の長さとして <emu-eqn>_sourceLength_ + _start_</emu-eqn> として扱われます。結果は String オブジェクトではなく String 値です。</p>
-        <p>呼び出されたとき、次の手順を実行します。</p>
-        <emu-alg>
-          1. _obj_ を *this* 値とする。
-          1. ? RequireObjectCoercible(_obj_) を実行する。
-          1. _string_ を ? ToString(_obj_) とする。
-          1. _size_ を _string_ の長さとする。
-          1. _intStart_ を ? ToClampedIndex(_start_, _size_) とする。
-          1. _length_ が *undefined* である場合、_intLength_ を _size_ とする。そうでない場合、_intLength_ を ? ToIntegerOrInfinity(_length_) を 0 と _size_ の間に clamp した結果とする。
-          1. _intEnd_ を min(_intStart_ + _intLength_, _size_) とする。
-          1. _string_ の _intStart_ から _intEnd_ までの substring を返す。
-        </emu-alg>
-        <emu-note>
-          <p>このメソッドは意図的に汎用的です。その *this* 値が String オブジェクトであることを要求しません。したがって、メソッドとして使用するために他の種類のオブジェクトへ移すことができます。</p>
-        </emu-note>
-      </emu-annex>
 
       <emu-annex id="sec-string.prototype.anchor" type="built-in function">
         <h1>String.prototype.anchor ( _name_ )</h1>

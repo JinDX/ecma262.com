@@ -7354,7 +7354,7 @@
           1. 그렇지 않으면,
             1. 단언: _kind_는 ~async-dispose~입니다.
             1. _needsAwait_를 *true*로 설정합니다.
-            1. 참고: 이는 `await using` 선언의 초기화 값이 *undefined* 또는 *null*였던 경우만 나타낼 수 있습니다.
+            1. 참고: 이는 *undefined* 또는 *null*이 `await using` 선언의 초기화 값이었거나 `AsyncDisposableStack.prototype.use`에 전달되었음을 나타냅니다.
         1. _needsAwait_가 *true*이고 _hasAwaited_가 *false*이면, 다음을 수행합니다.
           1. ! Await(*undefined*)를 수행합니다.
         1. 참고: 이 시점 이후 _disposableResourceStack_은 다시 사용되지 않습니다. 구현체에서는 가비지 컬렉션 등의 방법으로 _disposableResourceStack_의 내용을 버릴 수 있습니다.
@@ -13032,7 +13032,7 @@
         </h1>
         <dl class="header">
           <dt>description</dt>
-          <dd>지정된 _extensibility_와 현재 프로퍼티 _current_를 갖는 객체의 프로퍼티로 _propertyDesc_를 적용하면서 <emu-xref href="#sec-invariants-of-the-essential-internal-methods">불변 조건</emu-xref>을 유지할 수 있는 경우에만 *true*를 반환합니다. 이러한 적용이 가능하고 _obj_가 *undefined*가 아니면 _propertyKey_라는 이름의 프로퍼티에 적용하며, 필요한 경우 해당 프로퍼티를 생성합니다.</dd>
+          <dd>확장 가능성 _extensible_과 현재 프로퍼티 _current_를 갖는 객체의 프로퍼티로 _propertyDesc_를 적용하면서 <emu-xref href="#sec-invariants-of-the-essential-internal-methods">불변 조건</emu-xref>을 유지할 수 있는 경우에만 *true*를 반환합니다. 이러한 적용이 가능하고 _obj_가 *undefined*가 아니면 _propertyKey_라는 이름의 프로퍼티에 적용하며, 필요한 경우 해당 프로퍼티를 생성합니다.</dd>
         </dl>
         <emu-alg>
           1. 단언: _propertyKey_는 프로퍼티 키입니다.
@@ -36689,6 +36689,25 @@ THH:mm:ss.sss
         </emu-note>
       </emu-clause>
 
+      <emu-clause id="sec-string.prototype.substr" type="built-in function" legacy>
+        <h1>String.prototype.substr ( _start_, _length_ )</h1>
+        <p>이 메서드는 *this* 값을 String으로 변환한 결과의 <emu-not-ref>부분 문자열</emu-not-ref>을 반환하며, 인덱스 _start_에서 시작하여 _length_개의 코드 단위만큼 계속됩니다(_length_가 *undefined*이면 String 끝까지). _start_가 음수이면 _sourceLength_가 String의 길이일 때 <emu-eqn>_sourceLength_ + _start_</emu-eqn>로 취급합니다. 결과는 String 객체가 아니라 String 값입니다.</p>
+        <p>호출되면 다음 단계를 수행합니다:</p>
+        <emu-alg>
+          1. _obj_를 *this* 값으로 둡니다.
+          1. ? RequireObjectCoercible(_obj_)을 수행합니다.
+          1. _string_을 ? ToString(_obj_)으로 둡니다.
+          1. _size_를 _string_의 길이로 둡니다.
+          1. _intStart_를 ? ToClampedIndex(_start_, _size_)로 둡니다.
+          1. _length_가 *undefined*이면 _intLength_를 _size_로 둡니다. 그렇지 않으면 _intLength_를 ? ToIntegerOrInfinity(_length_)을 0과 _size_ 사이로 clamp한 결과로 둡니다.
+          1. _intEnd_를 min(_intStart_ + _intLength_, _size_)로 둡니다.
+          1. _string_의 _intStart_부터 _intEnd_까지의 부분 문자열을 반환합니다.
+        </emu-alg>
+        <emu-note>
+          <p>이 메서드는 의도적으로 일반적이며 *this* 값이 String 객체일 필요가 없습니다. 따라서 다른 종류의 객체로 옮겨 메서드로 사용할 수 있습니다.</p>
+        </emu-note>
+      </emu-clause>
+
       <emu-clause id="sec-string.prototype.substring" type="built-in function">
         <h1>String.prototype.substring ( _start_, _end_ )</h1>
         <p>이 메서드는 이 객체를 String으로 변환한 결과의 인덱스 _start_에서 시작하여 String의 인덱스 _end_ 직전까지 이어지는 <emu-not-ref>부분 문자열</emu-not-ref>(_end_가 *undefined*이면 String의 끝까지)을 반환합니다. 결과는 String 객체가 아니라 String 값입니다.</p>
@@ -54316,25 +54335,6 @@ THH:mm:ss.sss
 
     <emu-annex id="sec-additional-properties-of-the-string.prototype-object">
       <h1>String.prototype 객체의 추가 프로퍼티</h1>
-
-      <emu-annex id="sec-string.prototype.substr" type="built-in function">
-        <h1>String.prototype.substr ( _start_, _length_ )</h1>
-        <p>이 메서드는 *this* 값을 String으로 변환한 결과의 <emu-not-ref>부분 문자열</emu-not-ref>을 반환하며, 인덱스 _start_에서 시작하여 _length_개의 코드 단위만큼 계속됩니다(_length_가 *undefined*이면 String 끝까지). _start_가 음수이면 _sourceLength_가 String의 길이일 때 <emu-eqn>_sourceLength_ + _start_</emu-eqn>로 취급합니다. 결과는 String 객체가 아니라 String 값입니다.</p>
-        <p>호출되면 다음 단계를 수행합니다:</p>
-        <emu-alg>
-          1. _obj_를 *this* 값으로 둡니다.
-          1. ? RequireObjectCoercible(_obj_)을 수행합니다.
-          1. _string_을 ? ToString(_obj_)으로 둡니다.
-          1. _size_를 _string_의 길이로 둡니다.
-          1. _intStart_를 ? ToClampedIndex(_start_, _size_)로 둡니다.
-          1. _length_가 *undefined*이면 _intLength_를 _size_로 둡니다. 그렇지 않으면 _intLength_를 ? ToIntegerOrInfinity(_length_)을 0과 _size_ 사이로 clamp한 결과로 둡니다.
-          1. _intEnd_를 min(_intStart_ + _intLength_, _size_)로 둡니다.
-          1. _string_의 _intStart_부터 _intEnd_까지의 부분 문자열을 반환합니다.
-        </emu-alg>
-        <emu-note>
-          <p>이 메서드는 의도적으로 일반적이며 *this* 값이 String 객체일 필요가 없습니다. 따라서 다른 종류의 객체로 옮겨 메서드로 사용할 수 있습니다.</p>
-        </emu-note>
-      </emu-annex>
 
       <emu-annex id="sec-string.prototype.anchor" type="built-in function">
         <h1>String.prototype.anchor ( _name_ )</h1>
