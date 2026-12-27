@@ -418,8 +418,8 @@
         <li>以 _n_ 为目标符号，重新解析最初由 _p_ 匹配的词元序列。如果 _n_ 接受文法参数，则将它们设置为最初解析 _p_ 时使用的相同值。</li>
         <li>如果该词元序列能够被解析为 _n_ 的单个实例，且没有剩余词元，则：
           <ol>
-            <li>我们将 _n_ 的该实例（对于给定 _p_ 唯一的解析节点）称为“由 _p_ <dfn>覆盖</dfn>的 _n_”。</li>
-            <li>对由 _p_ 覆盖的 _n_ 及其后代节点应用提前错误规则，并根据进一步出现的“必须覆盖”情况进行调整。</li>
+            <li>我们将 _n_ 的该实例（对于给定 _p_ 唯一的解析节点）称为“由 _p_ <dfn>所覆盖</dfn>的 _n_”。</li>
+            <li>对由 _p_ 所覆盖的 _n_ 及其后代节点应用提前错误规则，并根据进一步出现的“必须覆盖”情况进行调整。</li>
           </ol>
         </li>
         <li>否则（如果解析失败），这是一个提前句法错误。</li>
@@ -719,7 +719,7 @@
     </emu-alg>
     <p>步骤或子步骤可以写成“如果”谓词，以对其子步骤的执行设置条件。在这种情况下，仅当谓词为真时才执行子步骤。如果步骤或子步骤以“否则”开头，则它是对同一级前一个“如果”谓词步骤的否定。</p>
     <p>步骤可以以“对于每个”或“重复”开头，以规定迭代执行其子步骤。</p>
-    <p>以“<dfn id="assert">断言</dfn>：”开头的步骤断言其算法中的某个不变条件。这些断言用于显式说明原本隐含的算法不变条件。类似地，以“<dfn id="note-step">注</dfn>：”开头的步骤为附近步骤提供相关上下文。断言步骤和注释步骤完全属于说明性内容；它们不增加任何语义要求，因此实现无需检查它们。</p>
+    <p>以“<dfn id="assert">断言</dfn>：”开头的步骤断言其算法中的某个不变条件。这些断言用于显式说明原本隐含的算法不变条件。类似地，以“<dfn id="note-step">注：</dfn>”开头的步骤为附近步骤提供相关上下文。断言步骤和“注：”步骤完全属于说明性内容；它们不增加任何语义要求，因此实现无需检查它们。</p>
     <p>算法步骤可以使用“令 _x_ 为 _someValue_”的形式为任何值声明具名别名。这些别名类似于引用，因为 _x_ 和 _someValue_ 都指向同一底层数据，对任意一方的修改对双方都可见。希望避免这种类似引用行为的算法步骤应显式复制右侧的值：“令 _x_ 为 _someValue_ 的副本”会创建 _someValue_ 的浅拷贝。</p>
     <p>别名一经声明，就可以在后续任何步骤中引用，但不得在声明之前的步骤中引用。可以使用“将 _x_ 设置为 _someOtherValue_”的形式修改别名。</p>
 
@@ -916,7 +916,7 @@
       <p>数学函数 <emu-eqn id="eqn-ln" aoid="ln">ln(_x_)</emu-eqn> 产生 _x_ 的自然对数。数学函数 <emu-eqn id="eqn-log10" aoid="log10">log10(_x_)</emu-eqn> 产生 _x_ 的以 10 为底的对数。数学函数 <emu-eqn id="eqn-log2" aoid="log2">log2(_x_)</emu-eqn> 产生 _x_ 的以 2 为底的对数。</p>
       <p>数学函数 <emu-eqn id="eqn-min" aoid="min">min(_x1_, _x2_, … , _xN_)</emu-eqn> 产生从 <emu-eqn>_x1_</emu-eqn> 到 <emu-eqn>_xN_</emu-eqn> 中数学意义上最小的值。数学函数 <emu-eqn id="eqn-max" aoid="max">max(_x1_, _x2_, ..., _xN_)</emu-eqn> 产生从 <emu-eqn>_x1_</emu-eqn> 到 <emu-eqn>_xN_</emu-eqn> 中数学意义上最大的值。这些数学函数的定义域和值域都是扩展数学值。</p>
       <p>记法“<emu-eqn id="eqn-modulo" aoid="modulo">_x_ modulo _y_</emu-eqn>”（_y_ 必须是有限且非零的）计算一个与 _y_ 同号（或为零）的值 _k_，使得对于某个整数 _q_，有 <emu-eqn>abs(_k_) &lt; abs(_y_) and _x_ - _k_ = _q_ × _y_</emu-eqn>。</p>
-      <p>短语“将 _x_ <dfn id="clamping">限制</dfn>在 _lower_ 和 _upper_ 之间的结果”（其中 _x_ 是扩展数学值，_lower_ 和 _upper_ 是满足 _lower_ ≤ _upper_ 的数学值）在 _x_ &lt; _lower_ 时产生 _lower_，在 _x_ > _upper_ 时产生 _upper_，否则产生 _x_。</p>
+      <p>短语“将 _x_ <dfn id="clamping">钳制</dfn>在 _lower_ 和 _upper_ 之间的结果”（其中 _x_ 是扩展数学值，_lower_ 和 _upper_ 是满足 _lower_ ≤ _upper_ 的数学值）在 _x_ &lt; _lower_ 时产生 _lower_，在 _x_ > _upper_ 时产生 _upper_，否则产生 _x_。</p>
       <p>数学函数 <emu-eqn id="eqn-floor" aoid="floor">floor(_x_)</emu-eqn> 产生不大于 _x_ 的最大整数（最接近 +∞）。</p>
       <emu-note>
         <p><emu-eqn>floor(_x_) = _x_ - (_x_ modulo 1)</emu-eqn>。</p>
@@ -1721,8 +1721,8 @@
         </ul>
         <p>请注意，所有绝对值不大于 2<sup>53</sup> 的正整数和负整数都可以在 Number 类型中表示。整数 0 在 Number 类型中有两种表示：*+0*<sub>𝔽</sub> 和 *-0*<sub>𝔽</sub>。</p>
         <p>如果一个有限 Number 非零，并且用于表示它（采用上述两种形式之一）的整数 _m_ 是奇数，则该有限 Number 具有<em>奇数有效数</em>。否则，它具有<em>偶数有效数</em>。</p>
-        <p>在本规范中，短语“_x_ 的<dfn id="number-value-for" oldids="number-value">Number 值</dfn>”，其中 _x_ 表示一个精确的实数数学量（甚至可能是诸如 π 这样的无理数），是指按以下方式选出的一个 Number 值。考虑这样一个集合：由除 *-0*<sub>𝔽</sub> 之外的所有有限 Number 与两个不能在 Number 类型中表示的附加值的并集组成，这两个值分别是 2<sup>1024</sup>（即 <emu-eqn>+1 × 2<sup>53</sup> × 2<sup>971</sup></emu-eqn>）和 <emu-eqn>-2<sup>1024</sup></emu-eqn>（即 <emu-eqn>-1 × 2<sup>53</sup> × 2<sup>971</sup></emu-eqn>）。选择该集合中数值最接近 _x_ 的成员。如果集合中有两个值与 _x_ 同样接近，则选择具有偶数有效数的那个；为此，这两个附加值 2<sup>1024</sup> 和 <emu-eqn>-2<sup>1024</sup></emu-eqn> 被视为具有偶数有效数。最后，如果选择了 2<sup>1024</sup>，则将其替换为 *+∞*<sub>𝔽</sub>；如果选择了 <emu-eqn>-2<sup>1024</sup></emu-eqn>，则将其替换为 *-∞*<sub>𝔽</sub>；如果选择了 *+0*<sub>𝔽</sub>，当且仅当 _x_ &lt; 0 时将其替换为 *-0*<sub>𝔽</sub>；其他任何选中的值均保持不变。所得结果就是 _x_ 的 Number 值。（此过程与 IEEE 754-2019 roundTiesToEven 模式的行为完全对应。）</p>
-        <p>+∞ 的 Number 值是 *+∞*<sub>𝔽</sub>，而 -∞ 的 Number 值是 *-∞*<sub>𝔽</sub>。</p>
+        <p>在本规范中，短语“_x_ <dfn id="number-value-for" oldids="number-value">对应的 Number 值</dfn>”，其中 _x_ 表示一个精确的实数数学量（甚至可能是诸如 π 这样的无理数），是指按以下方式选出的一个 Number 值。考虑这样一个集合：由除 *-0*<sub>𝔽</sub> 之外的所有有限 Number 与两个不能在 Number 类型中表示的附加值的并集组成，这两个值分别是 2<sup>1024</sup>（即 <emu-eqn>+1 × 2<sup>53</sup> × 2<sup>971</sup></emu-eqn>）和 <emu-eqn>-2<sup>1024</sup></emu-eqn>（即 <emu-eqn>-1 × 2<sup>53</sup> × 2<sup>971</sup></emu-eqn>）。选择该集合中数值最接近 _x_ 的成员。如果集合中有两个值与 _x_ 同样接近，则选择具有偶数有效数的那个；为此，这两个附加值 2<sup>1024</sup> 和 <emu-eqn>-2<sup>1024</sup></emu-eqn> 被视为具有偶数有效数。最后，如果选择了 2<sup>1024</sup>，则将其替换为 *+∞*<sub>𝔽</sub>；如果选择了 <emu-eqn>-2<sup>1024</sup></emu-eqn>，则将其替换为 *-∞*<sub>𝔽</sub>；如果选择了 *+0*<sub>𝔽</sub>，当且仅当 _x_ &lt; 0 时将其替换为 *-0*<sub>𝔽</sub>；其他任何选中的值均保持不变。所得结果就是 _x_ 对应的 Number 值。（此过程与 IEEE 754-2019 roundTiesToEven 模式的行为完全对应。）</p>
+        <p>+∞ 对应的 Number 值是 *+∞*<sub>𝔽</sub>，而 -∞ 对应的 Number 值是 *-∞*<sub>𝔽</sub>。</p>
         <p>某些 ECMAScript 运算符仅处理特定范围内的整数，例如从 <emu-eqn>-2<sup>31</sup></emu-eqn> 到 <emu-eqn>2<sup>31</sup> - 1</emu-eqn> 的闭区间，或从 0 到 <emu-eqn>2<sup>16</sup> - 1</emu-eqn> 的闭区间。这些运算符接受 Number 类型的任意值，但会先将每个此类值转换为预期范围内的整数值。请参见 <emu-xref href="#sec-type-conversion"></emu-xref> 中对数值转换操作的描述。</p>
 
         <emu-clause id="sec-numeric-types-number-unaryMinus" type="numeric method">
@@ -1749,7 +1749,7 @@
           </dl>
           <emu-alg>
             1. 令 _oldValue_ 为 ! ToInt32(_number_)。
-            1. 返回 _oldValue_ 的按位补码。结果的数学值可以精确表示为 32 位二进制补码位串。
+            1. 返回对 _oldValue_ 按位取反的结果。结果的数学值可以精确表示为 32 位二进制补码位串。
           </emu-alg>
         </emu-clause>
 
@@ -4053,7 +4053,7 @@
         <li><dfn variants="return completions">return 完成</dfn>指 [[Type]] 值为 ~return~ 的任何 Completion Record。</li>
         <li><dfn variants="throw completions">throw 完成</dfn>指 [[Type]] 值为 ~throw~ 的任何 Completion Record。</li>
         <li><dfn variants="abrupt completions">突然完成</dfn>指 [[Type]] 值不是 ~normal~ 的任何 Completion Record。</li>
-        <li><dfn variants="normal completions containing">包含</dfn>某种类型值的正常完成，指其 [[Value]] 字段中具有该类型值的正常完成。</li>
+        <li><dfn variants="normal completions containing">包含某种类型值的正常完成</dfn>，指其 [[Value]] 字段中具有该类型值的正常完成。</li>
       </ul>
       <p>本规范中定义的可调用对象只返回正常完成或抛出完成。返回任何其他类型的 Completion Record 都被视为编辑错误。</p>
       <p>实现定义的可调用对象必须返回正常完成或抛出完成。</p>
@@ -16447,7 +16447,7 @@
         <dd>将构成 UTF-16 代理对的两个码元转换为一个码点。</dd>
       </dl>
       <emu-alg>
-        1. 断言：_lead_ 是前导代理，_trail_ 是尾随代理。
+        1. 断言：_lead_ 是前导代理项，_trail_ 是尾随代理项。
         1. 令 _codePoint_ 为 (_lead_ - 0xD800) × 0x400 + (_trail_ - 0xDC00) + 0x10000。
         1. 返回码点 _codePoint_。
       </emu-alg>
@@ -16469,12 +16469,12 @@
         1. 断言：_position_ ≥ 0 且 _position_ &lt; _size_。
         1. 令 _first_ 为 _string_ 中索引 _position_ 处的码元。
         1. 令 _codePoint_ 为数值与 _first_ 的数值相同的码点。
-        1. 如果 _first_ 既不是前导代理也不是尾随代理，则
+        1. 如果 _first_ 既不是前导代理项也不是尾随代理项，则
           1. 返回 Record { [[CodePoint]]: _codePoint_, [[CodeUnitCount]]: 1, [[IsUnpairedSurrogate]]: *false* }。
-        1. 如果 _first_ 是尾随代理或 _position_ + 1 = _size_，则
+        1. 如果 _first_ 是尾随代理项或 _position_ + 1 = _size_，则
           1. 返回 Record { [[CodePoint]]: _codePoint_, [[CodeUnitCount]]: 1, [[IsUnpairedSurrogate]]: *true* }。
         1. 令 _second_ 为 _string_ 中索引 _position_ + 1 处的码元。
-        1. 如果 _second_ 不是尾随代理，则
+        1. 如果 _second_ 不是尾随代理项，则
           1. 返回 Record { [[CodePoint]]: _codePoint_, [[CodeUnitCount]]: 1, [[IsUnpairedSurrogate]]: *true* }。
         1. 将 _codePoint_ 设置为 UTF16SurrogatePairToCodePoint(_first_, _second_)。
         1. 返回 Record { [[CodePoint]]: _codePoint_, [[CodeUnitCount]]: 2, [[IsUnpairedSurrogate]]: *false* }。
@@ -18020,7 +18020,7 @@
         <h1>Static Semantics: TRV ( ): a String</h1>
         <dl class="header">
           <dt>description</dt>
-          <dd>模板字面量组成部分由 TRV 解释为 String 类型的值。TRV 用于构造模板对象的原始组成部分（通俗地说，即模板原始值）。TRV 与 TV 类似，不同之处在于，在 TRV 中，转义序列按照它们在字面量中出现的形式进行解释。</dd>
+          <dd>模板字面量组成部分由 TRV 解释为 String 类型的值。TRV 用于构造模板对象的原始组成部分（通俗地说，即模板的原始字符串值）。TRV 与 TV 类似，不同之处在于，在 TRV 中，转义序列按照它们在字面量中出现的形式进行解释。</dd>
         </dl>
         <ul>
           <li>
@@ -30518,9 +30518,9 @@
 
     <emu-clause id="sec-uri-handling-functions" oldids="sec-uri-syntax-and-semantics">
       <h1>URI 处理函数</h1>
-      <p>统一资源标识符（Uniform Resource Identifier，URI）是用于标识 Internet 上的资源（例如网页或文件）以及访问这些资源所使用的传输协议（例如 HTTP 或 FTP）的 String。ECMAScript 语言自身不提供使用 URI 的任何支持，除了本节所述的 URI 编码和解码函数。`encodeURI` 和 `decodeURI` 旨在处理完整 URI；它们假定所有保留字符都有特殊含义（例如作为分隔符），因此不会对这些字符编码。`encodeURIComponent` 和 `decodeURIComponent` 旨在处理 URI 的各个组成部分；它们假定所有保留字符都表示文本，并且在该组成部分成为完整 URI 的一部分时，必须对这些字符编码以避免特殊含义。</p>
+      <p>统一资源标识符（Uniform Resource Identifier，URI）是用于标识 Internet 上的资源（例如网页或文件）以及访问这些资源所使用的传输协议（例如 HTTP 或 FTP）的 String。ECMAScript 语言自身不提供使用 URI 的任何支持，除了本节所述的 URI 编码和解码函数。`encodeURI` 和 `decodeURI` 旨在处理完整 URI；它们假定所有保留的字符都有特殊含义（例如作为分隔符），因此不会对这些字符编码。`encodeURIComponent` 和 `decodeURIComponent` 旨在处理 URI 的各个组成部分；它们假定所有保留的字符都表示文本，并且在该组成部分成为完整 URI 的一部分时，必须对这些字符编码以避免特殊含义。</p>
       <emu-note>
-        <p>保留字符集合基于 RFC 2396，并未反映较新的 RFC 3986 引入的变更。</p>
+        <p>保留的字符集合基于 RFC 2396，并未反映较新的 RFC 3986 引入的变更。</p>
       </emu-note>
       <emu-note>
         <p>许多 ECMAScript 实现提供操作网页的其他函数和方法；这些函数超出本标准的范围。</p>
@@ -30583,7 +30583,7 @@
         </h1>
         <dl class="header">
           <dt>description</dt>
-          <dd>它执行 URI 编码和转义，将 _string_ 按照 <emu-xref href="#sec-ecmascript-language-types-string-type"></emu-xref> 中的说明解释为 UTF-16 编码码点序列。如果字符在 RFC 2396 中被标识为未保留字符，或出现在 _extraUnescaped_ 中，则不会对其转义。</dd>
+          <dd>它执行 URI 编码和转义，将 _string_ 按照 <emu-xref href="#sec-ecmascript-language-types-string-type"></emu-xref> 中的说明解释为 UTF-16 编码码点序列。如果字符在 RFC 2396 中被标识为未保留的字符，或出现在 _extraUnescaped_ 中，则不会对其转义。</dd>
         </dl>
         <emu-alg>
           1. 令 _length_ 为 _string_ 的长度。
@@ -32689,7 +32689,7 @@
 
       <emu-clause id="sec-number.epsilon">
         <h1>Number.EPSILON</h1>
-        <p>`Number.EPSILON` 的值是 1 与可表示为 Number 值且大于 1 的最小值之间差值的 Number 值，其约为 2.2204460492503130808472633361816 × 10<sup>-16</sup>。</p>
+        <p>`Number.EPSILON` 的值是 1 与可表示为 Number 值且大于 1 的最小值之差的绝对值对应的 Number 值，其约为 2.2204460492503130808472633361816 × 10<sup>-16</sup>。</p>
         <p>此属性具有特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
@@ -32727,7 +32727,7 @@
       <emu-clause id="sec-number.issafeinteger" type="built-in function">
         <h1>Number.isSafeInteger ( _number_ )</h1>
         <emu-note>
-          <p>当且仅当整数 _n_ 的绝对值至多为 2<sup>53</sup> - 1 时，_n_ 才是“<dfn id="safe-integer">安全整数</dfn>”。安全整数的 Number 值与其他任何整数的 Number 值均不同。</p>
+          <p>当且仅当整数 _n_ 的绝对值至多为 2<sup>53</sup> - 1 时，_n_ 才是“<dfn id="safe-integer">安全整数</dfn>”。安全整数对应的 Number 值与其他任何整数对应的 Number 值均不同。</p>
         </emu-note>
         <p>此函数被调用时执行以下步骤：</p>
         <emu-alg>
@@ -32740,7 +32740,7 @@
       <emu-clause id="sec-number.max_safe_integer">
         <h1>Number.MAX_SAFE_INTEGER</h1>
         <emu-note>
-          <p>由于 IEEE 754-2019 精度限制所要求的舍入，大于`Number.MAX_SAFE_INTEGER` 的整数可能与另一个整数具有相同的 Number 值。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`9007199254740992` 和 `9007199254740993` 的求值结果都是 Number 值 *9007199254740992*<sub>𝔽</sub>。</p>
+          <p>由于 IEEE 754-2019 精度限制所要求的舍入，大于`Number.MAX_SAFE_INTEGER` 的整数对应的 Number 值可能与另一个整数对应的 Number 值相同。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`9007199254740992` 和 `9007199254740993` 的求值结果都是 Number 值 *9007199254740992*<sub>𝔽</sub>。</p>
         </emu-note>
         <p>`Number.MAX_SAFE_INTEGER` 的值是 *9007199254740991*<sub>𝔽</sub>（𝔽(2<sup>53</sup> - 1)）。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
@@ -32755,7 +32755,7 @@
       <emu-clause id="sec-number.min_safe_integer">
         <h1>Number.MIN_SAFE_INTEGER</h1>
         <emu-note>
-          <p>由于 IEEE 754-2019 精度限制所要求的舍入，小于`Number.MIN_SAFE_INTEGER` 的整数可能与另一个整数具有相同的 Number 值。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`-9007199254740992` 和 `-9007199254740993` 的求值结果都是 Number 值 *-9007199254740992*<sub>𝔽</sub>。</p>
+          <p>由于 IEEE 754-2019 精度限制所要求的舍入，小于`Number.MIN_SAFE_INTEGER` 的整数对应的 Number 值可能与另一个整数对应的 Number 值相同。因此，这类绝对值很大的整数不是<emu-xref href="#safe-integer">安全</emu-xref>的，不能保证能够精确表示为 Number 值，甚至不能保证彼此可区分。例如，`-9007199254740992` 和 `-9007199254740993` 的求值结果都是 Number 值 *-9007199254740992*<sub>𝔽</sub>。</p>
         </emu-note>
         <p>`Number.MIN_SAFE_INTEGER` 的值是 *-9007199254740991*<sub>𝔽</sub>（𝔽(-(2<sup>53</sup> - 1))）。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
@@ -32822,7 +32822,7 @@
 
       <emu-clause id="sec-number.prototype.toexponential" type="built-in function">
         <h1>Number.prototype.toExponential ( _fractionDigits_ )</h1>
-        <p>此方法返回一个 String，其中包含以十进制指数记数法表示的此 Number 值，有效数的小数点前有一位数字，小数点后有 _fractionDigits_ 位数字。如果 _fractionDigits_ 是 *undefined*，则它包含唯一指定该 Number 所需的尽可能多的有效数数字（与 ToString 中一样，只是在这种情况下 Number 总是以指数记数法输出）。</p>
+        <p>此方法返回一个 String，其中包含以十进制指数记数法表示的此 Number 值，有效数的小数点前有一位数字，小数点后有 _fractionDigits_ 位数字。如果 _fractionDigits_ 是 *undefined*，则有效数字的位数取能唯一确定该 Number 的最小值（与 ToString 中一样，只是在这种情况下 Number 总是以指数记数法输出）。</p>
         <p>它被调用时执行以下步骤：</p>
         <emu-alg>
           1. 令 _number_ 为 ? ThisNumberValue(*this* value)。
@@ -33182,7 +33182,7 @@
       <li>没有 [[Call]] 内部方法；不能将其作为函数调用。</li>
     </ul>
     <emu-note>
-      <p>在本规范中，短语“_x_ 的 Number 值”具有在 <emu-xref href="#sec-ecmascript-language-types-number-type"></emu-xref> 中定义的技术含义。</p>
+      <p>在本规范中，短语“_x_ 对应的 Number 值”具有在 <emu-xref href="#sec-ecmascript-language-types-number-type"></emu-xref> 中定义的技术含义。</p>
     </emu-note>
 
     <emu-clause id="sec-value-properties-of-the-math-object">
@@ -33190,25 +33190,25 @@
 
       <emu-clause id="sec-math.e">
         <h1>Math.E</h1>
-        <p>自然对数底数 <i>e</i> 的 Number 值，约为 2.7182818284590452354。</p>
+        <p>自然对数底数 <i>e</i> 对应的 Number 值，约为 2.7182818284590452354。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
       <emu-clause id="sec-math.ln10">
         <h1>Math.LN10</h1>
-        <p>10 的自然对数的 Number 值，约为 2.302585092994046。</p>
+        <p>10 的自然对数对应的 Number 值，约为 2.302585092994046。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
       <emu-clause id="sec-math.ln2">
         <h1>Math.LN2</h1>
-        <p>2 的自然对数的 Number 值，约为 0.6931471805599453。</p>
+        <p>2 的自然对数对应的 Number 值，约为 0.6931471805599453。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
       <emu-clause id="sec-math.log10e">
         <h1>Math.LOG10E</h1>
-        <p>自然对数底数 <i>e</i> 的以 10 为底的对数的 Number 值；此值约为 0.4342944819032518。</p>
+        <p>自然对数底数 <i>e</i> 的以 10 为底的对数对应的 Number 值；此值约为 0.4342944819032518。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
         <emu-note>
           <p>`Math.LOG10E` 的值约为 `Math.LN10` 的值的倒数。</p>
@@ -33217,7 +33217,7 @@
 
       <emu-clause id="sec-math.log2e">
         <h1>Math.LOG2E</h1>
-        <p>自然对数底数 <i>e</i> 的以 2 为底的对数的 Number 值；此值约为 1.4426950408889634。</p>
+        <p>自然对数底数 <i>e</i> 的以 2 为底的对数对应的 Number 值；此值约为 1.4426950408889634。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
         <emu-note>
           <p>`Math.LOG2E` 的值约为 `Math.LN2` 的值的倒数。</p>
@@ -33226,13 +33226,13 @@
 
       <emu-clause id="sec-math.pi">
         <h1>Math.PI</h1>
-        <p>π（圆的周长与其直径之比）的 Number 值，约为 3.1415926535897932。</p>
+        <p>π（圆的周长与其直径之比）对应的 Number 值，约为 3.1415926535897932。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
       <emu-clause id="sec-math.sqrt1_2">
         <h1>Math.SQRT1_2</h1>
-        <p>½ 的平方根的 Number 值，约为 0.7071067811865476。</p>
+        <p>½ 的平方根对应的 Number 值，约为 0.7071067811865476。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
         <emu-note>
           <p>`Math.SQRT1_2` 的值约为 `Math.SQRT2` 的值的倒数。</p>
@@ -33241,7 +33241,7 @@
 
       <emu-clause id="sec-math.sqrt2">
         <h1>Math.SQRT2</h1>
-        <p>2 的平方根的 Number 值，约为 1.4142135623730951。</p>
+        <p>2 的平方根对应的 Number 值，约为 1.4142135623730951。</p>
         <p>此属性具有属性特性 { [[Writable]]: *false*, [[Enumerable]]: *false*, [[Configurable]]: *false* }。</p>
       </emu-clause>
 
@@ -36040,7 +36040,7 @@ THH:mm:ss.sss
           1. 将 _position_ 设置为 ? ToIntegerOrInfinity(_position_)。
           1. 令 _size_ 为 _string_ 的长度。
           1. 如果 _position_ &lt; 0 或 _position_ ≥ _size_，则返回 *NaN*。
-          1. 返回 String _string_ 中索引 _position_ 处码元数值的 Number 值。
+          1. 返回 String _string_ 中索引 _position_ 处码元数值对应的 Number 值。
         </emu-alg>
         <emu-note>
           <p>此方法有意设计为通用方法；它不要求其 *this* value 是 String 对象。因此，它可以被转移到其他种类的对象上用作方法。</p>
@@ -36106,7 +36106,7 @@ THH:mm:ss.sss
           1. 如果 _isRegexp_ 是 *true*，则抛出 *TypeError* 异常。
           1. 将 _searchString_ 设置为 ? ToString(_searchString_)。
           1. 令 _length_ 为 _string_ 的长度。
-          1. 如果 _endPosition_ 是 *undefined*，则令 _end_ 为 _length_；否则令 _end_ 为将 ? ToIntegerOrInfinity(_endPosition_) 限制在 0 和 _length_ 之间的结果。
+          1. 如果 _endPosition_ 是 *undefined*，则令 _end_ 为 _length_；否则令 _end_ 为将 ? ToIntegerOrInfinity(_endPosition_) 钳制在 0 和 _length_ 之间的结果。
           1. 令 _searchLength_ 为 _searchString_ 的长度。
           1. 如果 _searchLength_ = 0，则返回 *true*。
           1. 令 _start_ 为 _end_ - _searchLength_。
@@ -36134,7 +36134,7 @@ THH:mm:ss.sss
           1. 如果 _isRegexp_ 是 *true*，则抛出 *TypeError* 异常。
           1. 将 _searchString_ 设置为 ? ToString(_searchString_)。
           1. 令 _length_ 为 _string_ 的长度。
-          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 限制在 0 和 _length_ 之间的结果。
+          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 钳制在 0 和 _length_ 之间的结果。
           1. 断言：如果 _position_ 是 *undefined*，则 _start_ 为 0。
           1. 令 _index_ 为 StringIndexOf(_string_, _searchString_, _start_)。
           1. 如果 _index_ 是 ~not-found~，则返回 *false*。
@@ -36163,7 +36163,7 @@ THH:mm:ss.sss
           1. 令 _string_ 为 ? ToString(_thisValue_)。
           1. 将 _searchString_ 设置为 ? ToString(_searchString_)。
           1. 令 _length_ 为 _string_ 的长度。
-          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 限制在 0 和 _length_ 之间的结果。
+          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 钳制在 0 和 _length_ 之间的结果。
           1. 断言：如果 _position_ 是 *undefined*，则 _start_ 为 0。
           1. 令 _result_ 为 StringIndexOf(_string_, _searchString_, _start_)。
           1. 如果 _result_ 是 ~not-found~，则返回 *-1*<sub>𝔽</sub>。
@@ -36201,7 +36201,7 @@ THH:mm:ss.sss
           1. 令 _searchLength_ 为 _searchString_ 的长度。
           1. 令 _maxStart_ 为 _length_ - _searchLength_。
           1. 如果 _maxStart_ &lt; 0，则返回 *-1*<sub>𝔽</sub>。
-          1. 如果 _numberPosition_ 是 *NaN*，则令 _start_ 为 _maxStart_；否则令 _start_ 为将 ! ToIntegerOrInfinity(_numberPosition_) 限制在 0 和 _maxStart_ 之间的结果。
+          1. 如果 _numberPosition_ 是 *NaN*，则令 _start_ 为 _maxStart_；否则令 _start_ 为将 ! ToIntegerOrInfinity(_numberPosition_) 钳制在 0 和 _maxStart_ 之间的结果。
           1. 断言：如果 _position_ 是 *undefined*，则 _start_ 是 _maxStart_。
           1. 令 _result_ 为 StringLastIndexOf(_string_, _searchString_, _start_)。
           1. 如果 _result_ 是 ~not-found~，则返回 *-1*<sub>𝔽</sub>。
@@ -36642,7 +36642,7 @@ THH:mm:ss.sss
           1. 令 _separatorLength_ 为 _separatorString_ 的长度。
           1. 如果 _separatorLength_ = 0，则
             1. 令 _stringLength_ 为 _string_ 的长度。
-            1. 令 _outLength_ 为将 _substringLimitInt_ 限制在 0 和 _stringLength_ 之间的结果。
+            1. 令 _outLength_ 为将 _substringLimitInt_ 钳制在 0 和 _stringLength_ 之间的结果。
             1. 令 _head_ 为 _string_ 从 0 到 _outLength_ 的子字符串。
             1. 令 _codeUnits_ 为由 _head_ 的元素所组成的码元序列构成的 List。
             1. 返回 CreateArrayFromList(_codeUnits_)。
@@ -36676,7 +36676,7 @@ THH:mm:ss.sss
           1. 如果 _isRegexp_ 是 *true*，则抛出 *TypeError* 异常。
           1. 将 _searchString_ 设置为 ? ToString(_searchString_)。
           1. 令 _length_ 为 _string_ 的长度。
-          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 限制在 0 和 _length_ 之间的结果。
+          1. 令 _start_ 为将 ? ToIntegerOrInfinity(_position_) 钳制在 0 和 _length_ 之间的结果。
           1. 断言：如果 _position_ 是 *undefined*，则 _start_ 为 0。
           1. 令 _searchLength_ 为 _searchString_ 的长度。
           1. 如果 _searchLength_ = 0，则返回 *true*。
@@ -36704,7 +36704,7 @@ THH:mm:ss.sss
           1. 令 _string_ 为 ? ToString(_obj_)。
           1. 令 _size_ 为 _string_ 的长度。
           1. 令 _intStart_ 为 ? ToClampedIndex(_start_, _size_)。
-          1. 如果 _length_ 是 *undefined*，则令 _intLength_ 为 _size_；否则令 _intLength_ 为将 ? ToIntegerOrInfinity(_length_) 限制在 0 和 _size_ 之间的结果。
+          1. 如果 _length_ 是 *undefined*，则令 _intLength_ 为 _size_；否则令 _intLength_ 为将 ? ToIntegerOrInfinity(_length_) 钳制在 0 和 _size_ 之间的结果。
           1. 令 _intEnd_ 为 min(_intStart_ + _intLength_, _size_)。
           1. 返回 _string_ 从 _intStart_ 到 _intEnd_ 的子字符串。
         </emu-alg>
@@ -36724,9 +36724,9 @@ THH:mm:ss.sss
           1. 执行 ? RequireObjectCoercible(_thisValue_)。
           1. 令 _string_ 为 ? ToString(_thisValue_)。
           1. 令 _length_ 为 _string_ 的长度。
-          1. 令 _finalStart_ 为将 ? ToIntegerOrInfinity(_start_) 限制在 0 和 _length_ 之间的结果。
+          1. 令 _finalStart_ 为将 ? ToIntegerOrInfinity(_start_) 钳制在 0 和 _length_ 之间的结果。
           1. 断言：如果 _start_ 是 *undefined*，则 _finalStart_ 为 0。
-          1. 如果 _end_ 是 *undefined*，则令 _finalEnd_ 为 _length_；否则令 _finalEnd_ 为将 ? ToIntegerOrInfinity(_end_) 限制在 0 和 _length_ 之间的结果。
+          1. 如果 _end_ 是 *undefined*，则令 _finalEnd_ 为 _length_；否则令 _finalEnd_ 为将 ? ToIntegerOrInfinity(_end_) 钳制在 0 和 _length_ 之间的结果。
           1. 令 _from_ 为 min(_finalStart_, _finalEnd_)。
           1. 令 _to_ 为 max(_finalStart_, _finalEnd_)。
           1. 返回 _string_ 从 _from_ 到 _to_ 的子字符串。
@@ -39649,7 +39649,7 @@ THH:mm:ss.sss
             1. 令 _matched_ 为 ? ToString(? Get(_result_, *"0"*)).
             1. 令 _matchLength_ 为 _matched_ 的长度。
             1. 令 _position_ 为 ? ToIntegerOrInfinity(? Get(_result_, *"index"*)).
-            1. 将 _position_ 设置为将 _position_ 限制在 0 和 _stringLength_ 之间的结果。
+            1. 将 _position_ 设置为将 _position_ 钳制在 0 和 _stringLength_ 之间的结果。
             1. 令 _captures_ 为新的空 List。
             1. 令 _captureNumber_ 为 1。
             1. 当 _captureNumber_ ≤ _capturesCount_ 时，重复执行，
@@ -40346,7 +40346,7 @@ THH:mm:ss.sss
             1. 令 _k_ 为 0。
             1. 重复执行，
               1. 如果 _k_ ≥ 2<sup>53</sup> - 1，则
-                1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+                1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
                 1. 返回 ? IteratorClose(_iteratorRecord_, _error_)。
               1. 令 _propertyKey_ 为 ! ToString(𝔽(_k_))。
               1. 令 _next_ 为 ? IteratorStepValue(_iteratorRecord_)。
@@ -40412,7 +40412,7 @@ THH:mm:ss.sss
             1. 令 _k_ 为 0。
             1. 重复执行，
               1. 如果 _k_ ≥ 2<sup>53</sup> - 1，则
-                1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+                1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
                 1. 返回 ? AsyncIteratorClose(_iteratorRecord_, _error_)。
               1. 令 _propertyKey_ 为 ! ToString(𝔽(_k_))。
               1. 令 _nextResult_ 为 ? Call(_iteratorRecord_.[[NextMethod]], _iteratorRecord_.[[Iterator]])。
@@ -41532,7 +41532,7 @@ THH:mm:ss.sss
             1. 断言：_actualDeleteCount_ ≥ 0。
           1. 否则，
             1. 令 _dc_ 为 ? ToIntegerOrInfinity(_deleteCount_)。
-            1. 令 _actualDeleteCount_ 为将 _dc_ 限制在 0 和 _length_ - _actualStart_ 之间的结果。
+            1. 令 _actualDeleteCount_ 为将 _dc_ 钳制在 0 和 _length_ - _actualStart_ 之间的结果。
           1. 如果 _length_ + _itemCount_ - _actualDeleteCount_ > 2<sup>53</sup> - 1，则抛出 *TypeError* 异常。
           1. 令 _deletedArray_ 为 ? ArraySpeciesCreate(_obj_, _actualDeleteCount_)。
           1. 令 _k_ 为 0。
@@ -41664,7 +41664,7 @@ THH:mm:ss.sss
           1. 否则如果不存在 _skipCount_，则
             1. 令 _actualSkipCount_ 为 _maxSkipCount_。
           1. 否则，
-            1. 令 _actualSkipCount_ 为将 ? ToIntegerOrInfinity(_skipCount_) 限制在 0 和 _maxSkipCount_ 之间的结果。
+            1. 令 _actualSkipCount_ 为将 ? ToIntegerOrInfinity(_skipCount_) 钳制在 0 和 _maxSkipCount_ 之间的结果。
           1. 令 _newLength_ 为 _length_ + _insertCount_ - _actualSkipCount_。
           1. 断言：_newLength_ ≥ 0。
           1. 如果 _newLength_ > 2<sup>53</sup> - 1，则抛出 *TypeError* 异常。
@@ -43933,7 +43933,7 @@ THH:mm:ss.sss
             1. 令 _next_ 为 ? IteratorStepValue(_iteratorRecord_)。
             1. 如果 _next_ 是 ~done~，则返回 _target_。
             1. 如果 _next_ 不是 Object，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iteratorRecord_, _error_)。
             1. 令 _key_ 为 Completion(Get(_next_, *"0"*)).
             1. IfAbruptCloseIterator(_key_, _iteratorRecord_)。
@@ -45560,7 +45560,7 @@ THH:mm:ss.sss
           1. 如果 IsUnsignedElementType(_type_) 是 *true*，则
             1. 令 _intValue_ 为将 _rawBytes_ 的字节元素连接起来，并解释为无符号小端二进制数的位字符串编码。
           1. 否则，
-            1. 令 _intValue_ 为将 _rawBytes_ 的字节元素连接起来，并解释为位长度为 _elementSize_ × 8 的二进制小端二进制补码数的位字符串编码。
+            1. 令 _intValue_ 为将 _rawBytes_ 的字节元素连接起来，并解释为位长度为 _elementSize_ × 8 的小端序二进制补码数的位字符串编码。
           1. 如果 IsBigIntElementType(_type_) 是 *true*，则返回与 _intValue_ 对应的 BigInt 值。
           1. 返回与 _intValue_ 对应的 Number 值。
         </emu-alg>
@@ -47990,9 +47990,9 @@ THH:mm:ss.sss
         1. 否则，
           1. 令 _gap_ 为空 String。
         1. 令 _wrapper_ 为 OrdinaryObjectCreate(%Object.prototype%)。
-        1. 执行 ! CreateDataPropertyOrThrow(_wrapper_, the empty String, _value_)。
+        1. 执行 ! CreateDataPropertyOrThrow(_wrapper_, 空 String, _value_)。
         1. 令 _state_ 为 JSON Serialization Record { [[ReplacerFunction]]: _replacerFunc_, [[Stack]]: _stack_, [[Indent]]: _indent_, [[Gap]]: _gap_, [[PropertyList]]: _propertyList_ }。
-        1. 返回 ? SerializeJSONProperty(_state_, the empty String, _wrapper_)。
+        1. 返回 ? SerializeJSONProperty(_state_, 空 String, _wrapper_)。
       </emu-alg>
       <p>此函数的 *"length"* 属性是 *3*<sub>𝔽</sub>。</p>
       <emu-note>
@@ -48138,7 +48138,7 @@ THH:mm:ss.sss
           1. 对 StringToCodePoints(_value_) 的每个码点 _codePoint_，执行
             1. 如果 _codePoint_ 列在 <emu-xref href="#table-json-single-character-escapes"></emu-xref> 的 “Code Point” 列中，则
               1. 将 _product_ 设置为 _product_ 与对应行 “Escape Sequence” 列中为 _codePoint_ 指定的转义序列的字符串连接。
-            1. 否则如果 _codePoint_ 的数值小于 0x0020 (SPACE)，或者 _codePoint_ 的数值与前导代理或尾随代理的数值相同，则
+            1. 否则如果 _codePoint_ 的数值小于 0x0020 (SPACE)，或者 _codePoint_ 的数值与前导代理项或尾随代理项的数值相同，则
               1. 令 _unit_ 为其数值等于 _codePoint_ 数值的码元。
               1. 将 _product_ 设置为 _product_ 和 UnicodeEscape(_unit_) 的字符串连接。
             1. 否则，
@@ -49208,14 +49208,14 @@ THH:mm:ss.sss
             1. 令 _numberLimit_ 为 Completion(ToNumber(_limit_))。
             1. IfAbruptCloseIterator(_numberLimit_, _iterated_)。
             1. 如果 _numberLimit_ 是 *NaN*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 如果 _numberLimit_ 是有限值且 _numberLimit_ > 𝔽(2<sup>53</sup> - 1)，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 令 _intLimit_ 为 ! ToIntegerOrInfinity(_numberLimit_)。
             1. 如果 _intLimit_ &lt; 0，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _closure_ 为不带参数的新 Abstract Closure，它捕获 _iterated_ 和 _intLimit_，并在被调用时执行以下步骤：
@@ -49243,7 +49243,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_predicate_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _counter_ 为 *+0*<sub>𝔽</sub>。
@@ -49266,7 +49266,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_predicate_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _closure_ 为不带参数的新 Abstract Closure，它捕获 _iterated_ 和 _predicate_，并在被调用时执行以下步骤：
@@ -49295,7 +49295,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_predicate_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _counter_ 为 *+0*<sub>𝔽</sub>。
@@ -49318,7 +49318,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_mapper_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _closure_ 为不带参数的新 Abstract Closure，它捕获 _iterated_ 和 _mapper_，并在被调用时执行以下步骤：
@@ -49358,7 +49358,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_procedure_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _counter_ 为 *+0*<sub>𝔽</sub>。
@@ -49442,7 +49442,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_mapper_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _closure_ 为不带参数的新 Abstract Closure，它捕获 _iterated_ 和 _mapper_，并在被调用时执行以下步骤：
@@ -49470,7 +49470,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_reducer_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 如果不存在 _initialValue_，则
@@ -49499,7 +49499,7 @@ THH:mm:ss.sss
             1. 如果 _obj_ 不是 Object，则抛出 *TypeError* 异常。
             1. 令 _iterated_ 为 Iterator Record { [[Iterator]]: _obj_, [[NextMethod]]: *undefined*, [[Done]]: *false* }。
             1. 如果 IsCallable(_predicate_) 是 *false*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *TypeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *TypeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _counter_ 为 *+0*<sub>𝔽</sub>。
@@ -49524,14 +49524,14 @@ THH:mm:ss.sss
             1. 令 _numberLimit_ 为 Completion(ToNumber(_limit_))。
             1. IfAbruptCloseIterator(_numberLimit_, _iterated_)。
             1. 如果 _numberLimit_ 是 *NaN*，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 如果 _numberLimit_ 是有限值且 _numberLimit_ > 𝔽(2<sup>53</sup> - 1)，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 令 _intLimit_ 为 ! ToIntegerOrInfinity(_numberLimit_)。
             1. 如果 _intLimit_ &lt; 0，则
-              1. 令 _error_ 为 ThrowCompletion(a newly created *RangeError* object)。
+              1. 令 _error_ 为 ThrowCompletion(新创建的 *RangeError* 对象)。
               1. 返回 ? IteratorClose(_iterated_, _error_)。
             1. 将 _iterated_ 设置为 ? GetIteratorDirect(_obj_)。
             1. 令 _closure_ 为不带参数的新 Abstract Closure，它捕获 _iterated_ 和 _intLimit_，并在被调用时执行以下步骤：
@@ -49691,7 +49691,7 @@ THH:mm:ss.sss
                         1. 返回 ? IteratorCloseAll(_openIters_, ReturnCompletion(*undefined*))。
                       1. 否则如果 _mode_ 是 *"strict"*，则
                         1. 如果 _i_ ≠ 0，则
-                          1. 返回 ? IteratorCloseAll(_openIters_, ThrowCompletion(a newly created *TypeError* object))。
+                          1. 返回 ? IteratorCloseAll(_openIters_, ThrowCompletion(新创建的 *TypeError* 对象))。
                         1. 对满足 1 ≤ _k_ &lt; _iterCount_ 的每个整数 _k_，按升序执行
                           1. 断言：_iters_[_k_] 不是 *null*。
                           1. 令 _open_ 为 Completion(IteratorStep(_iters_[_k_]))。
@@ -49702,7 +49702,7 @@ THH:mm:ss.sss
                           1. 如果 _open_ 是 ~done~，则
                             1. 从 _openIters_ 中移除 _iters_[_k_]。
                           1. 否则，
-                            1. 返回 ? IteratorCloseAll(_openIters_, ThrowCompletion(a newly created *TypeError* object))。
+                            1. 返回 ? IteratorCloseAll(_openIters_, ThrowCompletion(新创建的 *TypeError* 对象))。
                         1. 返回 ReturnCompletion(*undefined*)。
                       1. 否则，
                         1. 断言：_mode_ 是 *"longest"*。
@@ -49837,7 +49837,7 @@ THH:mm:ss.sss
               1. 令 _result_ 为 Completion(Call(_return_, _syncIterator_))。
             1. IfAbruptRejectPromise(_result_, _promiseCapability_)。
             1. 如果 _result_ 不是 Object，则
-              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « a newly created *TypeError* object »)。
+              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « 新创建的 *TypeError* 对象 »)。
               1. 返回 _promiseCapability_.[[Promise]]。
             1. 返回 AsyncFromSyncIteratorContinuation(_result_, _promiseCapability_, _syncIteratorRecord_, *false*)。
           </emu-alg>
@@ -49862,7 +49862,7 @@ THH:mm:ss.sss
               1. IfAbruptRejectPromise(_result_, _promiseCapability_)。
               1. 注：下一步骤抛出 *TypeError*，以表明发生了协议违规：_syncIterator_ 没有 `throw` 方法。
               1. 注：如果关闭 _syncIterator_ 没有抛出异常，则忽略该操作的结果，即使它产生一个被拒绝的 promise。
-              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « a newly created *TypeError* object »)。
+              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « 新创建的 *TypeError* 对象 »)。
               1. 返回 _promiseCapability_.[[Promise]]。
             1. 如果存在 _value_，则
               1. 令 _result_ 为 Completion(Call(_throw_, _syncIterator_, « _value_ »))。
@@ -49870,7 +49870,7 @@ THH:mm:ss.sss
               1. 令 _result_ 为 Completion(Call(_throw_, _syncIterator_))。
             1. IfAbruptRejectPromise(_result_, _promiseCapability_)。
             1. 如果 _result_ 不是 Object，则
-              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « a newly created *TypeError* object »)。
+              1. 执行 ! Call(_promiseCapability_.[[Reject]], *undefined*, « 新创建的 *TypeError* 对象 »)。
               1. 返回 _promiseCapability_.[[Promise]]。
             1. 返回 AsyncFromSyncIteratorContinuation(_result_, _promiseCapability_, _syncIteratorRecord_, *true*)。
           </emu-alg>
@@ -54218,7 +54218,7 @@ THH:mm:ss.sss
             1. 令 _parseResult_ 为 ParseText(_patternText_, |Pattern[+UnicodeMode, ~UnicodeSetsMode, +NamedCaptureGroups]|)。
           1. 否则，
             1. <ins>令 _parseResult_ 为 ParseText(_patternText_, |Pattern[~UnicodeMode, ~UnicodeSetsMode, ~NamedCaptureGroups]|)。</ins>
-            1. <ins>如果 _parseResult_ 是 Parse Node 且 _parseResult_ contains a |GroupName|，则</ins>
+            1. <ins>如果 _parseResult_ 是 Parse Node 且 _parseResult_ 包含一个 |GroupName|，则</ins>
               1. 将 _parseResult_ 设置为 ParseText(_patternText_, |Pattern[~UnicodeMode, ~UnicodeSetsMode, +NamedCaptureGroups]|)。
           1. 返回 _parseResult_。
         </emu-alg>
@@ -54910,7 +54910,7 @@ THH:mm:ss.sss
   <p><emu-xref href="#sec-date.prototype.tostring"></emu-xref>：以前的版本没有规定当时间值为 *NaN* 时 `Date.prototype.toString` 返回的值。ECMAScript 2015 规定结果为 String 值 *"Invalid Date"*。</p>
   <p><emu-xref href="#sec-regexp-pattern-flags"></emu-xref>、<emu-xref href="#sec-escaperegexppattern"></emu-xref>：RegExp 实例的 *"source"* 属性值中的任何 LineTerminator 码点都必须使用转义序列表示。第 5.1 版只要求转义 `/`。</p>
   <p><emu-xref href="#sec-regexp.prototype-%symbol.match%"></emu-xref>、<emu-xref href="#sec-regexp.prototype-%symbol.replace%"></emu-xref>：在以前的版本中，当 pattern 参数是 `global` 标志已设置的 RegExp 值时，`String.prototype.match` 和 `String.prototype.replace` 的规范存在错误。以前的规范规定，对于每次尝试匹配模式，如果 `lastIndex` 未改变，则应将其增加 1。正确行为是，仅当模式匹配空 String 时才应将 `lastIndex` 增加 1。</p>
-  <p><emu-xref href="#sec-array.prototype.sort"></emu-xref>：以前的版本没有规定如何解释 _comparator_ 返回的 *NaN* 值。ECMAScript 2015 规定，此类值按 _comparator_ 返回 *+0*<sub>𝔽</sub> 来处理。ECMAScript 2015 还规定对 _comparator_ 返回的结果应用 ToNumber。在以前的版本中，_comparator_ 结果不是 Number 值时的效果是实现定义的。实际中，实现会调用 ToNumber。</p>
+  <p><emu-xref href="#sec-array.prototype.sort"></emu-xref>：以前的版本没有规定 `Array.prototype.sort` 如何解释 _comparator_ 返回的 *NaN* 值。ECMAScript 2015 规定，此类值按 _comparator_ 返回 *+0*<sub>𝔽</sub> 来处理。ECMAScript 2015 还规定对 _comparator_ 返回的结果应用 ToNumber。在以前的版本中，_comparator_ 结果不是 Number 值时的效果是实现定义的。实际中，实现会调用 ToNumber。</p>
 </emu-annex>
 
 <emu-annex id="sec-additions-and-changes-that-introduce-incompatibilities-with-prior-editions">
